@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ohm1 · free and open source</title>
+  <meta name="description" content="Ohm1 is free and open source: follow the coding agents on your own PC from your phone, approve or refuse their commands, see what changed, and commit and push. Nothing goes through our servers.">
+  <!-- Agent-Ohm site, 'Quiet path' design (shared look in /kit/). Ohm1 page, 2026-11-29. -->
+  <link rel="stylesheet" href="/kit/agent_ohm_kit.css">
+  <style>
+    .askmock { background: #1E1710; border: 1.5px solid var(--color-accent); border-radius: 18px; padding: 16px; color: #fff;
+      font-family: var(--font-data); font-size: 13px; box-shadow: var(--shadow-3); }
+    .askmock .h { color: var(--color-accent); font-size: 11px; letter-spacing: .1em; font-weight: 600; margin-bottom: 10px; }
+    .askmock .q { background: rgba(0,0,0,.35); border-radius: 10px; padding: 12px; line-height: 1.5; }
+    .askmock .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 11px; color: #C9C2B8; }
+    .askmock .meta span { border: 1px solid #3A342C; border-radius: 8px; padding: 4px 8px; }
+    .askmock .btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .askmock .btns span { padding: 10px 14px; border-radius: 12px; background: #2A2723; font-family: var(--font-body); font-size: 13px; font-weight: 600; }
+    .askmock .btns span:first-child { background: #16A34A; }
+    .result { font-family: var(--font-data); font-size: 13px; background: var(--screen); color: #E8E6E0; border-radius: 12px;
+      padding: 12px 14px; margin-top: 10px; box-shadow: var(--shadow-2); }
+    .result .ok { color: #7CD39A; }
+    .result .no { color: #F08A7E; }
+    .code { font-family: var(--font-data); font-size: 14px; background: var(--screen); color: #E8E6E0; border-radius: var(--radius-base);
+      padding: 14px 16px; margin: 14px 0 0; box-shadow: var(--shadow-2); overflow-x: auto; white-space: pre; max-width: 100%; }
+    .code .c { color: #8A8984; }
+    .free-badge { display: inline-block; font-family: var(--font-data); font-size: 12px; letter-spacing: .08em; color: var(--color-primary);
+      background: var(--color-primary-soft); border-radius: 999px; padding: 6px 12px; margin-bottom: 14px; }
+    main { min-width: 0; }   /* a grid item may shrink below its widest child, so wide blocks scroll inside */
+    .table-wrap { margin-top: 24px; overflow-x: auto; max-width: 100%; }   /* scrolls inside itself on phones, never the page */
+    table.agents { width: 100%; min-width: 520px; border-collapse: collapse; font-size: var(--fs-2); }
+    table.agents th, table.agents td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+    table.agents th { font-family: var(--font-data); font-size: 12px; letter-spacing: .06em; color: var(--color-text-dim); font-weight: 500; }
+    table.agents td:first-child { font-weight: 600; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="/">Agent-Ohm</a>
+      <nav class="top-links" aria-label="Site">
+        <a class="pill" href="/">Home</a>
+        <a class="pill" href="/design-space/">Try it</a>
+        <a class="pill" href="/app/">Phone app</a>
+        <a class="pill" href="/ohm1/" aria-current="page">Ohm1 (free)</a>
+        <a class="pill" href="/orchestration/">When it breaks</a>
+        <a class="pill" href="/agents/">Two agents</a>
+        <a class="pill" href="/posts/">Posts</a>
+        <a class="pill solid" href="https://github.com/popimpin/ohm1">Get Ohm1</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="rail" aria-label="Your path through this page">
+      <div class="rail-label">OHM1 · FREE</div>
+      <ol>
+        <span class="fill" id="railFill"></span>
+        <li><a href="#what"><b>STEP 1</b>What is it?</a></li>
+        <li><a href="#do"><b>STEP 2</b>What does it do?</a></li>
+        <li><a href="#trust"><b>STEP 3</b>Is it safe?</a></li>
+        <li><a href="#free"><b>STEP 4</b>What's the catch?</a></li>
+        <li><a href="#start"><b>STEP 5</b>Can I have it?</a></li>
+      </ol>
+    </aside>
+
+    <main>
+      <div class="mobar" aria-hidden="true"><b id="moStep">STEP 1 OF 5</b><span id="moQ">What is it?</span><span class="bar"><i id="moFill"></i></span></div>
+
+      <!-- STEP 1 -->
+      <section class="step" id="what" data-q="What is it?">
+        <div class="eyebrow rise">Step 1 <span class="q">· What is it?</span></div>
+        <div class="free-badge rise">FREE · OPEN SOURCE · APACHE-2.0</div>
+        <h1 class="rise">Your phone, your PC, your coding agents.</h1>
+        <p class="lead rise">
+          Ohm1 lets you follow the AI coding agents running on your own PC from your phone: read what they did, answer their
+          questions, and say yes or no before they run a command. <strong>Your code, keys and agent sign-ins stay on your PC.
+          There is no Ohm1 server in the middle.</strong>
+        </p>
+        <!-- SCREENSHOT: pending (the Ohm1 conversation on the phone, recorded in a throwaway project) -->
+        <p class="caption">One conversation for Claude Code, Codex, agy and local models, on the phone you already carry.</p>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step" id="do" data-q="What does it do?">
+        <div class="eyebrow rise">Step 2 <span class="q">· What does it do?</span></div>
+        <h2 class="rise">Nothing runs until you tap Approve.</h2>
+        <p class="lead rise">When an agent wants to run a command on your PC, the phone shows exactly what will run, where, and why.
+          <strong>A card works once, and if you say no, the command never runs.</strong></p>
+
+        <div class="job rise">
+          <div class="job-media">
+            <div class="askmock" role="img" aria-label="An approval card: agy wants to run a command">
+              <div class="h">AGY · APPROVAL</div>
+              <div class="q">echo hello-from-fold</div>
+              <div class="meta"><span>agy wants to run a command</span><span>this PC: your project</span><span>RISK · LOW</span></div>
+              <div class="btns"><span>Approve</span><span>Decline</span></div>
+            </div>
+            <div class="result"><span class="ok">✓ Ran</span> echo hello-from-fold · exit 0</div>
+          </div>
+          <div>
+            <div class="n">WHEN AN AGENT WANTS TO ACT</div>
+            <h3>The exact command, on your screen.</h3>
+            <p>This is the card from our own test on 28 Nov: agy asked to run a command, the phone showed it word for word,
+              and the result came back with its exit code. Declining the next one meant the file it would have written was
+              never created.</p>
+          </div>
+        </div>
+
+        <div class="also">
+          <div class="card rise"><div class="tag">WHAT CHANGED</div><h4>See the diff from your pocket.</h4>
+            <p>Each agent turn shows the files it changed. Open the diff and reply to a single hunk.</p></div>
+          <div class="card rise"><div class="tag">GIT</div><h4>Commit and push from the phone.</h4>
+            <p>Status, commit with the file list shown first, push after a confirm screen. If anything changed since you
+              looked, Ohm1 refuses and shows you the new state. It never force-pushes.</p></div>
+          <div class="card rise"><div class="tag">AGENT TO AGENT</div><h4>Let your agents hand work over.</h4>
+            <p>A simple local message exchange between your agents. Off until you turn it on.</p></div>
+        </div>
+
+        <div class="table-wrap rise">
+        <table class="agents" aria-label="Supported agents">
+          <thead><tr><th>AGENT</th><th>HOW OHM1 DRIVES IT</th><th>ASKS ON THE PHONE</th></tr></thead>
+          <tbody>
+            <tr><td>Codex</td><td>codex app-server</td><td>Commands and file changes, by the freedom you choose</td></tr>
+            <tr><td>Claude Code</td><td>The away-mode plugin: type /away on</td><td>Its tool permissions, while away mode is on</td></tr>
+            <tr><td>agy</td><td>Its own CLI (agy acp)</td><td>Commands; edits inside your project folder run without asking</td></tr>
+            <tr><td>Local models</td><td>Ollama, or any OpenAI-style local server</td><td>Chat only: they don't run commands</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step" id="trust" data-q="Is it safe?">
+        <div class="eyebrow rise">Step 3 <span class="q">· Is it safe?</span></div>
+        <h2 class="rise">It asks you first, and starts with the safest answers.</h2>
+        <p class="lead rise">The first time it runs, Ohm1 asks who may reach your PC and how much each agent may do.
+          If you skip the questions, it uses the safest choices: only this PC, and every agent asks for everything.</p>
+        <ol class="promises rise" style="margin-top:28px">
+          <li><div><b>Paired by a code that lasts 60 seconds.</b><span>The PC shows a QR code that works once. The phone keeps its pairing key in its hardware keystore.</span></div></li>
+          <li><div><b>Every request is signed, over your own network.</b><span>The phone talks to your PC directly, on the same PC or across your own Tailscale network. Requests are signed and the PC's certificate is pinned.</span></div></li>
+          <li><div><b>What you saw is what happens.</b><span>Approvals, commits and pushes are tied to what was on your screen. If it changed underneath you, Ohm1 refuses instead of guessing.</span></div></li>
+          <li><div><b>Keys don't reach the phone.</b><span>Text that looks like a key or token is blanked before it leaves the PC.</span></div></li>
+        </ol>
+        <div class="card rise" style="margin-top:28px">
+          <div class="tag">PROVIDED AS-IS</div>
+          <h4>You are responsible for the security of your own hardware.</h4>
+          <p>Ohm1 is free software you run yourself. Read what you approve, and keep the agents you use signed in only on machines you trust.</p>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step" id="free" data-q="What's the catch?">
+        <div class="eyebrow rise">Step 4 <span class="q">· What's the catch?</span></div>
+        <h2 class="rise">No catch. It's one PC, and it's yours.</h2>
+        <p class="lead rise">Ohm1 is the free tier, and it stays free: the code is open under Apache-2.0, so you can read it,
+          run it and change it. <strong>Ohm1 itself doesn't phone home and has no account</strong> (your agents still talk to
+          their own services, as they do today).</p>
+        <div class="grid g3">
+          <div class="card rise"><div class="tag">IN OHM1</div><h4>One PC, all its agents.</h4>
+            <p>Pairing, approvals, diffs, git, agent messages and the first-run permissions.</p></div>
+          <div class="card rise"><div class="tag">NOT IN OHM1</div><h4>No queue, no routing.</h4>
+            <p>No messages held while the PC is off, and no smart routing between machines.</p></div>
+          <div class="card rise"><div class="tag">AGENT-OHM</div><h4>When you want more.</h4>
+            <p>Several computers, an always-on <a href="/app/">phone home screen</a> and the <a href="/design-space/">Design Space</a> editor are Agent-Ohm, which is separate.</p></div>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="step start" id="start" data-q="Can I have it?">
+        <div class="eyebrow rise">Step 5 <span class="q">· Can I have it?</span></div>
+        <h2 class="rise">Yes. It's on GitHub.</h2>
+        <p class="lead rise">You need Python 3.10 or newer on the PC (Windows or Linux) and the agents you want to use, signed in.
+          The phone app is Android; for now you build it from the source.</p>
+        <div class="code rise"><span class="c"># on your PC, in the downloaded folder</span>
+python -m alnoe
+<span class="c"># then scan the QR code with the phone app</span></div>
+        <div class="cta-row rise">
+          <a class="cta main" href="https://github.com/popimpin/ohm1">github.com/popimpin/ohm1</a>
+          <a class="cta" href="https://github.com/popimpin/ohm1#readme">Setup guide</a>
+          <a class="cta" href="/">Back to Agent-Ohm</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap foot">
+      <span>AGENT-OHM © 2026 · AN AI THAT WORKS FOR YOU, ON COMPUTERS YOU OWN</span>
+      <span>AGENT-OHM.COM · <a href="mailto:info@agent-ohm.com">INFO@AGENT-OHM.COM</a></span>
+    </div>
+  </footer>
+
+  <script src="/kit/agent_ohm_kit.js"></script>
+</body>
+</html>
