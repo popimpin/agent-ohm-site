@@ -17,6 +17,8 @@
     .askmock .btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .askmock .btns span { padding: 10px 14px; border-radius: 12px; background: #2A2723; font-family: var(--font-body); font-size: 13px; font-weight: 600; }
     .askmock .btns span:first-child { background: #16A34A; }
+    .askmock .why { margin-top: 10px; font-size: 12px; color: #E8E6E0; }
+    .askmock .why b { display: block; color: var(--color-accent); font-size: 11px; letter-spacing: .1em; font-weight: 600; margin-bottom: 4px; }
     .result { font-family: var(--font-data); font-size: 13px; background: var(--screen); color: #E8E6E0; border-radius: 12px;
       padding: 12px 14px; margin-top: 10px; box-shadow: var(--shadow-2); }
     .result .ok { color: #7CD39A; }
@@ -75,7 +77,7 @@
         <h1 class="rise">Your phone, your PC, your coding agents.</h1>
         <p class="lead rise">
           Ohm1 lets you follow the AI coding agents running on your own PC from your phone: read what they did, answer their
-          questions, and say yes or no before they run a command. <strong>Your code, keys and agent sign-ins stay on your PC.
+          questions, and decide the steps that matter: routine work runs, and anything you'd regret waits for your yes. <strong>Your code, keys and agent sign-ins stay on your PC.
           There is no Ohm1 server in the middle.</strong>
         </p>
         <!-- SCREENSHOT: pending (the Ohm1 conversation on the phone, recorded in a throwaway project) -->
@@ -85,26 +87,30 @@
       <!-- STEP 2 -->
       <section class="step" id="do" data-q="What does it do?">
         <div class="eyebrow rise">Step 2 <span class="q">· What does it do?</span></div>
-        <h2 class="rise">Nothing runs until you tap Approve.</h2>
-        <p class="lead rise">When an agent wants to run a command on your PC, the phone shows exactly what will run, where, and why.
-          <strong>A card works once, and if you say no, the command never runs.</strong></p>
+        <h2 class="rise">Free, except what you'd regret.</h2>
+        <p class="lead rise">Choose how much each agent may do. On the guarded setting, routine work (reading, editing in the
+          project folder, building, testing) runs without asking. Deleting, pushing, sending anything off your PC, spending
+          money or changing the system waits for you: the phone buzzes, even with the app in the background, and shows exactly what will
+          run and why it asks. <strong>A card works once. Say no and the step never runs</strong> (Codex also stops the job, so it doesn't try another way).</p>
 
         <div class="job rise">
           <div class="job-media">
-            <div class="askmock" role="img" aria-label="An approval card: agy wants to run a command">
-              <div class="h">AGY · APPROVAL</div>
-              <div class="q">echo hello-from-fold</div>
-              <div class="meta"><span>agy wants to run a command</span><span>this PC: your project</span><span>RISK · LOW</span></div>
+            <div class="askmock" role="img" aria-label="An approval card: Codex wants to delete a file, and asks because it deletes files">
+              <div class="h">CODEX · APPROVAL</div>
+              <div class="q">$target = Join-Path (Get-Location) 'scratch_note.txt'; [IO.File]::Delete($target); Write-Output "Exists after delete: $(Test-Path -LiteralPath $target)"</div>
+              <div class="why"><b>ASKS BECAUSE</b>it deletes files or throws away work</div>
+              <div class="meta"><span>Codex wants to run a command</span><span>this PC: your project</span><span>RISK · MEDIUM</span></div>
               <div class="btns"><span>Approve</span><span>Decline</span></div>
             </div>
-            <div class="result"><span class="ok">✓ Ran</span> echo hello-from-fold · exit 0</div>
+            <div class="result"><span class="no">✕ Declined</span> · the file is still there · Codex finished</div>
           </div>
           <div>
             <div class="n">WHEN AN AGENT WANTS TO ACT</div>
-            <h3>The exact command, on your screen.</h3>
-            <p>This is the card from our own test on 28 Nov: agy asked to run a command, the phone showed it word for word,
-              and the result came back with its exit code. Declining the next one meant the file it would have written was
-              never created.</p>
+            <h3>The exact command, and why it asks.</h3>
+            <p>This is the card from our own test on 30 Nov: Codex went to delete a file through a PowerShell .NET call.
+              Ohm1 held it, the phone buzzed with the reason, and the card showed the command word for word. We said no:
+              the file stayed, and Codex stopped instead of trying another way. Checking that the file was there, a step
+              earlier, had run without asking.</p>
           </div>
         </div>
 
@@ -174,8 +180,10 @@
         <p class="lead rise">You need Python 3.10 or newer on the PC (Windows or Linux) and the agents you want to use, signed in.
           The phone app is Android; for now you build it from the source.</p>
         <div class="code rise"><span class="c"># on your PC, in the downloaded folder</span>
+<span class="c"># first run: permissions + project folder</span>
+python -m alnoe setup
 python -m alnoe
-<span class="c"># then scan the QR code with the phone app</span></div>
+<span class="c"># then scan the QR with the phone app</span></div>
         <div class="cta-row rise">
           <a class="cta main" href="https://github.com/popimpin/ohm1">github.com/popimpin/ohm1</a>
           <a class="cta" href="https://github.com/popimpin/ohm1#readme">Setup guide</a>
