@@ -442,3 +442,44 @@ a.card:hover, .card.lift:hover { transform: translateY(-3px); border-color: rgba
   .nodes { grid-template-columns: 1fr 1fr; } .slips { grid-template-columns: 1fr; } .slip:nth-child(3n+2) { margin-top: 0; }
   .fn-footer.big .wrap { grid-template-columns: 1fr; }
 }
+
+/* ---------- pipeline diagram (engineers) ---------- */
+.pipes { display: grid; gap: 18px; }
+.pipe { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 24px 26px; display: grid; gap: 16px; transition: border-color .2s var(--ease), background .2s var(--ease); }
+.pipe:hover { border-color: rgba(111, 207, 151, .35); background: var(--color-surface-3); }
+.pipe-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.pipe-head h3 { font-size: clamp(22px, 2.2vw, 28px); }
+.pipe-head .proof { font: 700 11px var(--font-data); letter-spacing: .12em; color: var(--color-primary); text-transform: uppercase; }
+.pipe-steps { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.pipe-step { flex: 1 0 150px; position: relative; padding: 12px 14px; border-radius: 12px; background: rgba(232, 239, 234, .04); border: 1px solid var(--color-border); margin-right: 28px; }
+.pipe-step:last-child { margin-right: 0; }
+.pipe-step:not(:last-child)::after { content: ""; position: absolute; right: -22px; top: 50%; width: 16px; height: 2px; background: var(--color-primary); opacity: .6; }
+.pipe-step:not(:last-child)::before { content: ""; position: absolute; right: -24px; top: calc(50% - 4px); border: 5px solid transparent; border-left-color: var(--color-primary); opacity: .6; }
+.pipe-step b { display: block; color: var(--color-text); font-size: 14px; margin-bottom: 2px; }
+.pipe-step span { font: 12px/1.5 var(--font-data); color: var(--color-text-faint); }
+.pipe-step.gate { border-color: rgba(245, 181, 68, .5); background: rgba(245, 181, 68, .06); }
+.pipe-step.gate b::before { content: "GATE · "; font: 700 10px var(--font-data); letter-spacing: .12em; color: var(--color-accent); }
+.pipe p { font-size: 15px; }
+
+/* ---------- insight table ---------- */
+.insights { display: grid; gap: 14px; }
+.insight { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: start; padding: 22px 0; border-top: 1px solid var(--color-border); }
+.insight:last-child { border-bottom: 1px solid var(--color-border); }
+.insight .num { font-family: var(--font-heading); font-size: clamp(34px, 3.4vw, 46px); color: var(--color-primary); letter-spacing: -.02em; line-height: 1; }
+.insight .num small { display: block; font: 700 11px var(--font-data); letter-spacing: .12em; color: var(--color-text-faint); margin-top: 8px; text-transform: uppercase; }
+.insight h4 { margin-bottom: 6px; } .insight p { font-size: 15px; line-height: 1.65; }
+.insight .src { margin-top: 8px; font: 12px var(--font-data); color: var(--color-text-faint); }
+
+/* ---------- post cards ---------- */
+.posts-rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1200px) { .posts-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.post-card { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-base); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s var(--ease), border-color .2s var(--ease); }
+.post-card:hover { transform: translateY(-3px); border-color: rgba(111, 207, 151, .35); }
+.post-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; background: #0A0E0C; }
+.post-card .body { padding: 16px 18px 18px; display: grid; gap: 6px; flex: 1; }
+.post-card .meta { font: 700 11px var(--font-data); letter-spacing: .12em; color: var(--color-text-faint); }
+.post-card h4 { font-family: var(--font-heading); font-weight: 500; font-size: 20px; }
+.post-card .links { margin-top: auto; padding-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+.post-card .links a { text-decoration: none; }
+@media (max-width: 1000px) { .posts-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } .insight { grid-template-columns: 1fr; gap: 10px; } }
+@media (max-width: 560px) { .posts-rail { grid-template-columns: 1fr; } }

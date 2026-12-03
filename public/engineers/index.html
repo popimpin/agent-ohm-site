@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For engineers — Agent-Ohm</title>
+  <meta name="description" content="What Agent-Ohm has shipped, the pipelines we build into your stack (each with its gate), and measured ML findings from our own hardware, with the commands and data behind every number.">
+  <link rel="canonical" href="https://agent-ohm.com/engineers/">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kit/forest.css">
+</head>
+<body>
+
+<header class="fn-header">
+  <div class="wrap">
+    <a class="fn-logo" href="/"><i></i>Agent-Ohm</a>
+    <button class="fn-menu" type="button" aria-expanded="false">Menu</button>
+    <nav class="fn-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/value/">What you get</a>
+      <a href="/agents/">How we check</a>
+      <a href="/app/">Phone app</a>
+      <a href="/design-space/">Try it</a>
+      <a href="/engineers/" aria-current="page">For engineers</a>
+      <a href="/personal/">For yourself</a>
+      <a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">For engineers</div>
+      <h1 class="reveal">We get it to market. <em>Here's the proof.</em></h1>
+      <p class="lead reveal">What we've shipped, the pipelines we build into your stack (every one with its gate), and what we measured on our own hardware. Every number links to the commands and data behind it.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="chip" href="#shipped" style="text-decoration:none">Shipped</a>
+        <a class="chip" href="#pipelines" style="text-decoration:none">Pipelines we build</a>
+        <a class="chip" href="#insights" style="text-decoration:none">ML findings</a>
+        <a class="chip" href="#deep-dives" style="text-decoration:none">Deep dives</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHIPPED -->
+  <section class="section" id="shipped" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Shipped</div>
+        <h2 class="reveal">Running code, <em>not slides.</em></h2>
+      </div>
+      <div class="grid g3" data-stagger>
+        <a class="card value reveal" href="https://github.com/popimpin/ohm1"><span class="num">OPEN SOURCE · APACHE-2.0</span><h3>Ohm1, our approval layer</h3><p>Follow the coding agents on your own PC from your phone, approve or refuse their commands. Approvals are tied to what was on screen; if it changed underneath, it refuses. 446 tests on every push, Linux and Windows, and the CI is proven able to go red.</p><span class="more">Read the code &rarr;</span></a>
+        <a class="card value reveal" href="/value/#audit"><span class="num">PIPELINE · DEMO ON SAMPLE DATA</span><h3>Contract-to-cash audit</h3><p>Word-level bounding boxes from the signed PDF, line items rebuilt with their source spans, arithmetic checked by code, then reconciled against CRM and Stripe. Every flag carries the page and box it came from.</p><span class="more">See it run &rarr;</span></a>
+        <a class="card value reveal" href="/agents/"><span class="num">VERIFIED WEB WORK</span><h3>Research that shows its bill</h3><p>A model drives a real Chrome, covers the whole set before it answers, confirms live, and a meter reports the real cost: $0.003854 for one verified answer. Six rounds of checking got it there.</p><span class="more">How it was checked &rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINES -->
+  <section class="section" id="pipelines" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Pipelines we build into your stack</div>
+        <h2 class="reveal">Deterministic where it can be. <em>A person where it must be.</em></h2>
+        <p class="lead reveal">Rules and code do the work they can prove; a model handles only what rules can't decide; anything irreversible stops at a gate for a person. Amber marks the gate.</p>
+      </div>
+      <div class="pipes" data-stagger>
+        <div class="pipe reveal"><div class="pipe-head"><h3>Documents → your systems, reconciled</h3><span class="proof">Shipped as a demo</span></div>
+          <div class="pipe-steps"><div class="pipe-step"><b>Extract</b><span>PDF word boxes, no OCR guessing</span></div><div class="pipe-step"><b>Compute</b><span>totals re-done in code</span></div><div class="pipe-step"><b>Reconcile</b><span>CRM, billing, ledger</span></div><div class="pipe-step gate"><b>Approve fixes</b><span>fingerprint on the phone</span></div><div class="pipe-step"><b>Record</b><span>flag → source line</span></div></div>
+          <p>Contracts vs billing, invoices vs bank feed, purchase orders vs receipts.</p></div>
+        <div class="pipe reveal"><div class="pipe-head"><h3>Research and monitoring that verifies itself</h3><span class="proof">Shipped: $0.003854 per answer</span></div>
+          <div class="pipe-steps"><div class="pipe-step"><b>Cover</b><span>whole set first, not a sample</span></div><div class="pipe-step"><b>Verify live</b><span>open the best candidates</span></div><div class="pipe-step"><b>Meter</b><span>real tokens, real cost</span></div><div class="pipe-step"><b>Report</b><span>answer + what was checked</span></div></div>
+          <p>Supplier quotes, competitor prices, availability, anything a person would otherwise check by hand every week.</p></div>
+        <div class="pipe reveal"><div class="pipe-head"><h3>Web actions with a person in the loop</h3><span class="proof">Shipped: web hands + phone approval</span></div>
+          <div class="pipe-steps"><div class="pipe-step"><b>Propose</b><span>exact action, exact target</span></div><div class="pipe-step"><b>Judge</b><span>rules first, model second</span></div><div class="pipe-step gate"><b>Sign</b><span>key that never leaves the phone</span></div><div class="pipe-step"><b>Act</b><span>in your real browser</span></div><div class="pipe-step"><b>Record</b><span>who approved what</span></div></div>
+          <p>Orders, posts, sends and bookings through the sites you already use, without new API integrations.</p></div>
+        <div class="pipe reveal"><div class="pipe-head"><h3>Agent-written code you can trust</h3><span class="proof">Shipped: Ohm1 CI</span></div>
+          <div class="pipe-steps"><div class="pipe-step"><b>Failing check first</b><span>red on the bug</span></div><div class="pipe-step"><b>Build</b><span>one agent writes</span></div><div class="pipe-step"><b>Check</b><span>another reads the real files</span></div><div class="pipe-step"><b>Negative control</b><span>CI proven able to fail</span></div><div class="pipe-step gate"><b>Ship</b><span>a person says go</span></div></div>
+          <p>For teams that want agents writing code without trusting reports that only sound finished.</p></div>
+        <div class="pipe reveal"><div class="pipe-head"><h3>Private inference on hardware you own</h3><span class="proof">Measured below</span></div>
+          <div class="pipe-steps"><div class="pipe-step"><b>Size</b><span>model vs memory and bandwidth</span></div><div class="pipe-step"><b>Pick the engine</b><span>by workload, measured</span></div><div class="pipe-step"><b>Tune</b><span>offload, context, cache</span></div><div class="pipe-step"><b>Prove</b><span>tokens/s on your machine</span></div></div>
+          <p>Keep data on your machines and skip the rented GPU, with numbers instead of a sales estimate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ML FINDINGS -->
+  <section class="section" id="insights" style="padding-top:0">
+    <div class="wrap split" style="align-items:start">
+      <div class="stick-col">
+        <div class="section-head" style="margin-bottom:20px">
+          <div class="eyebrow reveal">ML findings, measured</div>
+          <h2 class="reveal">Most "it won't fit" and "it's too slow" <em>is configuration.</em></h2>
+          <p class="lead reveal">Measured on our own machines, with the exact commands published. This is how we size and tune a model for your hardware before anyone buys a GPU.</p>
+        </div>
+      </div>
+      <div class="insights" data-stagger>
+        <div class="insight reveal"><div class="num">2.3×<small>same file, same chip</small></div><div><h4>18.46 → 41.86 tokens/s from configuration alone</h4><p>Defaults vs the method on a mini PC's built-in GPU. Nothing about the model changed; how it was loaded did.</p><div class="src">Source: <a href="/methods/post03/">30B on a 4 GB card</a> · "Defaults vs. the method"</div></div></div>
+        <div class="insight reveal"><div class="num">1.8 GB<small>of a 4 GB laptop card</small></div><div><h4>A 30.5B-parameter model on a gaming laptop, 17-27 tokens/s</h4><p>A mixture-of-experts model touches 3.3B parameters per token, so the experts can wait in system RAM while the rest runs on the card.</p><div class="src">Source: <a href="/methods/post03/">30B on a 4 GB card</a> · llama.cpp --n-cpu-moe</div></div></div>
+        <div class="insight reveal"><div class="num">126 MiB<small>the "too big" buffer</small></div><div><h4>"Doesn't fit" was a memory pool the engine couldn't see</h4><p>A 12B model was refused over a 126 MiB buffer. One kernel boot setting took usable memory from 7.6 to 12 GiB; the other engine saw 23.6 GiB all along.</p><div class="src">Source: <a href="/methods/amd-igpu/">ROCm or Vulkan on an AMD iGPU</a> · Part 2</div></div></div>
+        <div class="insight reveal"><div class="num">+7-10%<small>writes, Vulkan</small></div><div><h4>Pick the engine by workload, not by brand</h4><p>ROCm read prompts faster (about 221-231 tokens/s vs 146-194); Vulkan wrote answers 7-10% faster. Which wins depends on whether your job is long prompts or long answers.</p><div class="src">Source: <a href="/methods/amd-igpu/">ROCm or Vulkan on an AMD iGPU</a> · Part 3, the race</div></div></div>
+        <div class="insight reveal"><div class="num">44<small>tokens/s, built-in GPU</small></div><div><h4>A mini PC with no graphics card runs the same 30B model</h4><p>Everything on the built-in GPU of a mini PC, with the same model file as the laptop.</p><div class="src">Source: <a href="/methods/post03/">30B on a 4 GB card</a> · "A bigger AMD chip"</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEP DIVES: posts + methods -->
+  <section class="section" id="deep-dives" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Deep dives</div>
+        <h2 class="reveal">Every post comes with <em>its data.</em></h2>
+        <p class="lead reveal">Cut from footage of the real work. The method pages carry the commands, machines and raw numbers.</p>
+      </div>
+      <div class="posts-rail" data-stagger>
+        <article class="post-card reveal"><img src="/site/design_space/assets/agent_ohm_site/card_part3.jpg" alt="ROCm or Vulkan? I timed both" loading="lazy"><div class="body"><span class="meta">PART 3 · 30 OCT</span><h4>ROCm or Vulkan? I timed both</h4><div class="links"><a href="https://www.tiktok.com/@agent.ohm/video/7702586886836997384">Watch &nearr;</a><a href="/methods/amd-igpu/">The data &rarr;</a></div></div></article>
+        <article class="post-card reveal"><img src="/site/design_space/assets/agent_ohm_site/card_post04.jpg" alt="I fixed ROCm" loading="lazy"><div class="body"><span class="meta">PART 2 · 28 OCT</span><h4>I fixed ROCm</h4><div class="links"><a href="https://www.tiktok.com/@agent.ohm/video/7701880366415564050">Watch &nearr;</a><a href="/methods/amd-igpu/">The data &rarr;</a></div></div></article>
+        <article class="post-card reveal"><img src="/site/design_space/assets/agent_ohm_site/card_post03.jpg" alt="30B on a 4 GB GPU" loading="lazy"><div class="body"><span class="meta">PART 1 · 26 OCT</span><h4>30B on a 4 GB GPU</h4><div class="links"><a href="https://www.tiktok.com/@agent.ohm/video/7701100712997965063">Watch &nearr;</a><a href="/methods/post03/">The data &rarr;</a></div></div></article>
+        <article class="post-card reveal"><img src="/site/design_space/assets/agent_ohm_site/card_post05.jpg" alt="I built my own website" loading="lazy"><div class="body"><span class="meta">24 OCT</span><h4>I built my own website</h4><div class="links"><a href="https://www.tiktok.com/@agent.ohm/video/7700363565944933650">Watch &nearr;</a></div></div></article>
+        <article class="post-card reveal"><img src="/site/design_space/assets/agent_ohm_site/card_post01.jpg" alt="Pocket Mesh" loading="lazy"><div class="body"><span class="meta">POST 01</span><h4>Pocket Mesh: one phone, four PCs</h4><div class="links"><a href="https://www.tiktok.com/@agent.ohm/video/7699541857189055752">Watch &nearr;</a></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="hero-glow"></div>
+    <div class="wrap" style="display:grid;justify-items:center;gap:22px">
+      <div class="eyebrow reveal">Bring us the pipeline</div>
+      <h2 class="reveal">What do you need <em>in production?</em></h2>
+      <form class="prompt reveal" onsubmit="return false" data-examples="Reconcile our invoices against the bank feed every night|Run our model on the hardware we already have|Agents that write code, with checks we can trust">
+        <label for="engJob">Describe the pipeline</label>
+        <textarea id="engJob" rows="2" aria-label="Describe the pipeline"></textarea>
+        <div class="row"><div class="chips"><span class="hero-note">Goes straight to an engineer. Nothing is stored on this site.</span></div><button class="go" type="button" aria-label="Send this to Agent-Ohm">&rarr;</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="fn-footer big">
+  <div class="wrap">
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/engineers/">For engineers</a></li><li><a href="/engineers/#deep-dives">Posts and deep dives</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced.</span></div>
+  </div>
+</footer>
+
+<script src="/kit/forest.js"></script>
+<script src="/kit/contact.js"></script>
+</body>
+</html>
