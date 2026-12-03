@@ -18,6 +18,8 @@
   --color-accent: #F5B544;
   --color-border: rgba(232, 239, 234, .10);
   --color-border-strong: rgba(232, 239, 234, .18);
+  --color-on-primary: #0B120E;   /* text on the lifted green */
+  --color-primary-soft: rgba(111, 207, 151, .22);
   --brand-green: #2F6B4F;
   --brand-deep: #123A2B;
   --brand-teal: #0F4C4A;
