@@ -11,6 +11,9 @@ const MAX_TEXT = 40;
 const MAX_MSGS_PER_SEC = 30;
 const ROOM = /^\/api\/room\/([a-z0-9]{6})$/;
 const HEX = /^#[0-9a-f]{6}$/i;
+const REVIEW_TEXT = { headline: 60, sub: 120, cta: 24, note: 120 };
+const REVIEW_HEX = ['accent'];
+const REVIEW_ENUM = { font: ['serif', 'grotesk', 'mono', 'classic'], align: ['center', 'left'], theme: ['night', 'paper', 'forest'] };
 
 export class Room extends DurableObject {
   constructor(ctx, env) {
@@ -38,7 +41,7 @@ export class Room extends DurableObject {
     const r = this.rate.get(ws) || { sec: now, n: 0 };
     if (r.sec !== now) { r.sec = now; r.n = 0; }
     r.n += 1; this.rate.set(ws, r);
-    if (r.n > MAX_MSGS_PER_SEC || typeof raw !== 'string' || raw.length > 400) return;
+    if (r.n > MAX_MSGS_PER_SEC || typeof raw !== 'string' || raw.length > 700) return;
 
     let m;
     try { m = JSON.parse(raw); } catch { return; }
@@ -48,8 +51,18 @@ export class Room extends DurableObject {
       const out = { t: 'edit', id, from: me };
       if (typeof m.text === 'string') out.text = m.text.slice(0, MAX_TEXT);
       if (typeof m.colour === 'string' && HEX.test(m.colour)) out.colour = m.colour;
-      if (!('text' in out) && !('colour' in out)) return;
+      // Client review room (2026-12-03): a fixed allow-list. Free text is capped and only ever rendered as text,
+      // colours must be #rrggbb, choices must be one of a known set, numbers are clamped. Anything else is dropped.
+      for (const [k, cap] of Object.entries(REVIEW_TEXT)) if (typeof m[k] === 'string') out[k] = m[k].slice(0, cap);
+      for (const k of REVIEW_HEX) if (typeof m[k] === 'string' && HEX.test(m[k])) out[k] = m[k];
+      for (const [k, set] of Object.entries(REVIEW_ENUM)) if (typeof m[k] === 'string' && set.includes(m[k])) out[k] = m[k];
+      if (Number.isFinite(m.radius)) out.radius = Math.max(0, Math.min(28, Math.round(m.radius)));
+      if (Number.isFinite(m.v)) out.v = Math.max(0, Math.min(9999, Math.round(m.v)));
+      if (Object.keys(out).length <= 3) return;
       this.send(JSON.stringify(out), (w) => w !== ws);
+    } else if (m.t === 'approve' && Number.isFinite(m.v)) {
+      const v = Math.max(0, Math.min(9999, Math.round(m.v)));
+      this.send(JSON.stringify({ t: 'approve', id, from: me, v }), (w) => w !== ws);
     } else if (m.t === 'ack' && typeof m.to === 'string') {
       this.send(JSON.stringify({ t: 'ack', id, from: me }), (w) => w.deserializeAttachment().id === m.to);
     }
