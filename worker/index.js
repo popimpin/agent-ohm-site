@@ -84,10 +84,43 @@ export class Room extends DurableObject {
   }
 }
 
+// Video seeking (2026-12-03): the static-asset binding answered every Range request with 200 + the whole file, so a
+// browser could not jump to a part it had not downloaded (the "jump to the failure" button and scrubbing ahead in any
+// video failed, live site included). For video only, answer Range with 206 + the requested slice.
+const VIDEO = /\.(mp4|webm|mov)$/i;
+const RANGE = /^bytes=(\d*)-(\d*)$/;
+
+async function withRanges(request, res) {
+  const path = new URL(request.url).pathname;
+  if (!VIDEO.test(path) || res.status !== 200) return res;
+  const range = request.headers.get('Range');
+  if (!range) {
+    const h = new Headers(res.headers); h.set('Accept-Ranges', 'bytes');
+    return new Response(res.body, { status: 200, headers: h });
+  }
+  const m = range.trim().match(RANGE);
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  let start, end;
+  if (!m || (m[1] === '' && m[2] === '')) { start = NaN; }
+  else if (m[1] === '') { start = Math.max(0, size - Number(m[2])); end = size - 1; }      // bytes=-N (last N)
+  else { start = Number(m[1]); end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  if (!Number.isFinite(start) || start >= size || end < start) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}`, 'Accept-Ranges': 'bytes' } });
+  }
+  const h = new Headers(res.headers);
+  h.set('Accept-Ranges', 'bytes');
+  h.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  h.set('Content-Length', String(end - start + 1));
+  h.delete('Content-Encoding');
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: h });
+}
+
 export default {
   async fetch(request, env) {
     const m = new URL(request.url).pathname.match(ROOM);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(request);
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    return withRanges(request, res);
   },
 };

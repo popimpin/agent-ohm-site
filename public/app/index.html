@@ -5,198 +5,197 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Approvals on your phone — Agent-Ohm</title>
   <meta name="description" content="Agent-Ohm keeps work moving when nobody is at the desk: agents ask on the phone, a person approves with a fingerprint, and nothing that spends money or speaks for you goes out without that yes.">
-  <!-- Agent-Ohm site, 'Quiet path' design (2026-11-07). Built in Design Space; shared look in /kit/. -->
-  <link rel="stylesheet" href="/kit/agent_ohm_kit.css">
+  <link rel="canonical" href="https://agent-ohm.com/app/">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kit/forest.css">
   <style>
-    .askmock { background: #1E1710; border: 1.5px solid var(--color-accent); border-radius: 18px; padding: 16px; color: #fff;
-      font-family: var(--font-data); font-size: 13px; box-shadow: var(--shadow-3); }
-    .askmock .h { color: var(--color-accent); font-size: 11px; letter-spacing: .1em; font-weight: 600; margin-bottom: 10px; }
-    .askmock .q { background: rgba(0,0,0,.35); border-radius: 10px; padding: 12px; line-height: 1.5; }
-    .askmock .btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .askmock .btns span { padding: 10px 14px; border-radius: 12px; background: #2A2723; font-family: var(--font-body); font-size: 13px; font-weight: 600; }
-    .askmock .btns span:first-child { background: #16A34A; }
+    .askmock {
+      background: var(--color-surface-2);
+      border: 1.5px solid var(--color-accent);
+      border-radius: var(--radius-base);
+      padding: 20px;
+      color: var(--color-text);
+      font-family: var(--font-data);
+      font-size: 13px;
+      box-shadow: var(--shadow-3);
+    }
+    .askmock .h { color: var(--color-accent); font-size: 11px; letter-spacing: .12em; font-weight: 700; margin-bottom: 10px; }
+    .askmock .q { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px; line-height: 1.5; color: var(--color-text); }
+    .askmock .btns { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .askmock .btns span { padding: 9px 14px; border-radius: 10px; background: var(--color-surface-3); color: var(--color-text); font-family: var(--font-body); font-size: 13px; font-weight: 700; border: 1px solid var(--color-border); }
+    .askmock .btns span:first-child { background: var(--color-primary); color: #0B120E; border-color: transparent; }
+    .phone-frame { max-width: 320px; border-radius: 22px; overflow: hidden; border: 1px solid var(--color-border-strong); background: var(--color-surface-2); box-shadow: var(--shadow-3); }
+    .phone-frame img { width: 100%; height: auto; display: block; }
   </style>
 </head>
 <body>
 
-  <header class="top">
-    <div class="wrap top-in">
-      <a class="logo" href="/">Agent-Ohm</a>
-      <nav class="top-links" aria-label="Site">
-        <a class="pill" href="/">Home</a>
-        <a class="pill" href="/design-space/">Try it</a>
-        <a class="pill" href="/app/" aria-current="page">Phone app</a>
-        <a class="pill" href="/orchestration/">When it breaks</a>
-        <a class="pill" href="/agents/">How we check</a>
-        <a class="pill" href="/posts/">Posts</a>
-        <a class="pill" href="/personal/">For yourself</a>
-        <a class="pill solid" href="mailto:info@agent-ohm.com">Talk to us</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="wrap layout">
-    <aside class="rail" aria-label="Your path through this page">
-      <div class="rail-label">THE PHONE APP</div>
-      <ol>
-        <span class="fill" id="railFill"></span>
-        <li><a href="#what"><b>STEP 1</b>What do we get?</a></li>
-        <li><a href="#do"><b>STEP 2</b>What does it do?</a></li>
-        <li><a href="#trust"><b>STEP 3</b>Is my phone safe?</a></li>
-        <li><a href="#phone"><b>STEP 4</b>Is it still my phone?</a></li>
-        <li><a href="#proof"><b>STEP 5</b>Show me.</a></li>
-        <li><a href="#start"><b>STEP 6</b>Can I have it?</a></li>
-      </ol>
-    </aside>
-
-    <main>
-      <div class="mobar" aria-hidden="true"><b id="moStep">STEP 1 OF 6</b><span id="moQ">What do we get?</span><span class="bar"><i id="moFill"></i></span></div>
-
-      <!-- STEP 1 -->
-      <section class="step" id="what" data-q="What do we get?">
-        <div class="eyebrow rise">Step 1 <span class="q">· What do we get?</span></div>
-        <h1 class="rise">Work keeps moving when nobody's at the desk.</h1>
-        <p class="lead rise">
-          Agents get stuck waiting for a person. With Agent-Ohm the question goes to a phone instead: see which machines are on,
-          hand them a job, and say yes or no when an agent needs a decision. <strong>It works on mobile data, from anywhere, not just on the office Wi-Fi.</strong>
-        </p>
-        <div class="screen rise">
-          <div class="screen-bar"><span class="dots"></span><span>PIXEL 10 PRO FOLD // MOBILE DATA, WI-FI OFF // UNEDITED</span></div>
-          <video controls playsinline preload="none" poster="/media/site/cellular_poster.jpg" src="/app/media/cellular_receipt_45s.mp4"></video>
-        </div>
-        <p class="caption">A 45-second screen recording on mobile data with Wi-Fi switched off: the phone sends a job to a computer at home and watches it happen.</p>
-      </section>
-
-      <!-- STEP 2 -->
-      <section class="step" id="do" data-q="What does it do?">
-        <div class="eyebrow rise">Step 2 <span class="q">· What does it do?</span></div>
-        <h2 class="rise">It buzzes when an agent needs you.</h2>
-        <p class="lead rise">Without it, an agent that needs an answer just waits. Agent-Ohm sends the question to the phone instead.
-          <strong>It beeps, it buzzes, and the card shows you exactly what it's asking.</strong></p>
-
-        <div class="job rise">
-          <div class="job-media">
-            <div class="phone" style="max-width:300px"><img src="/media/site/phone_ask_card.jpg"
-              alt="A real ask on the phone: two links looked the same, so the agent asked which one, with a picture of the page and each choice numbered."></div>
-          </div>
-          <div>
-            <div class="n">WHEN IT ISN'T SURE</div>
-            <h3>"Which one did you mean?"</h3>
-            <p>A real card from 7 Nov. Two links looked the same, so the agent asked, with a picture of the page and each choice
-              numbered to match the buttons. One tap, and it clicked that link and checked the right page opened.</p>
-          </div>
-        </div>
-
-        <div class="job flip rise">
-          <div class="job-media">
-            <div class="askmock" role="img" aria-label="An example permission card">
-              <div class="h">⚡ AN AGENT IS ASKING</div>
-              <div class="q">Allow it to run a command on your PC?</div>
-              <div class="btns"><span>Allow</span><span>Always allow</span><span>Deny</span></div>
-            </div>
-          </div>
-          <div>
-            <div class="n">WHEN IT NEEDS PERMISSION</div>
-            <h3>Allow, or deny, from wherever you are.</h3>
-            <p>When an agent on your computer hits something it needs permission for, the same card shows real buttons.
-              Your tap goes straight to that computer, so the job carries on without you walking back to the desk.</p>
-          </div>
-        </div>
-
-        <div class="job rise">
-          <div class="job-media">
-            <div class="phone" style="max-width:300px"><img src="/media/site/launcher_today.jpg"
-              alt="The Today screen of the Agent-Ohm launcher: next event, what's due, which machines are on, what's running now, and the last approved job."></div>
-          </div>
-          <div>
-            <div class="n">AT A GLANCE</div>
-            <h3>One look tells you where everything stands.</h3>
-            <p>The Today screen shows what's next, what's due, which machines are on, what the agents are working on right now,
-              and the last job a person approved. A voice button sits on top: say the job instead of typing it.</p>
-          </div>
-        </div>
-
-        <div class="also">
-          <div class="card rise"><div class="tag">AT A GLANCE</div><h4>See which computers are on.</h4>
-            <p>The top of the home screen shows each machine: green when it's on, hollow when it's off.</p></div>
-          <div class="card rise"><div class="tag">GIVE IT A JOB</div><h4>Type a job from your pocket.</h4>
-            <p>Send a job to any of your computers and watch the answer come back to the phone as it's written.</p></div>
-          <div class="card rise"><div class="tag">APPROVE</div><h4>Say yes before anything goes out.</h4>
-            <p>Payments, posts, messages and anything else in your name wait for a fingerprint on the phone.</p></div>
-        </div>
-      </section>
-
-      <!-- STEP 3 -->
-      <section class="step" id="trust" data-q="Is my phone safe?">
-        <div class="eyebrow rise">Step 3 <span class="q">· Is my phone safe?</span></div>
-        <h2 class="rise">Your fingerprint is the key. It never leaves the phone.</h2>
-        <p class="lead rise">The app doesn't come with a master password inside it. It only joins your computers after you say yes at your PC
-          and touch the fingerprint sensor.</p>
-        <ol class="promises rise" style="margin-top:28px">
-          <li><div><b>Paired by you, at your desk.</b><span>The phone shows a 6-digit code. You approve it at your PC, then confirm with your fingerprint. Only then can it talk to your computers.</span></div></li>
-          <li><div><b>Signed with a key locked in the phone's security chip.</b><span>Your approvals are signed by a key that stays in the phone's hardware. It can't be copied out.</span></div></li>
-          <li><div><b>Android's own lock screen stays in charge.</b><span>Agent-Ohm never draws over your lock screen. Lock your phone and everything waits for your fingerprint or PIN, the same as always.</span></div></li>
-          <li><div><b>Nothing private on the notification.</b><span>While the phone is locked, the alert only says an agent needs you. The question shows after you unlock.</span></div></li>
-        </ol>
-        <!-- SCREENSHOT: pending -->
-        <div class="card rise" style="margin-top:28px">
-          <div class="tag">AGENT VIEW</div>
-          <h4>Follow along without leaking what's on your machines.</h4>
-          <p>Agent View shows what your agents are saying, in plain chat. Before anything leaves your computer, keys, network addresses, email addresses and folder paths are swapped out, and the agents' private working notes stay hidden. So you can follow along from anywhere, or show the screen to someone, without leaking what's on your machines.</p>
-        </div>
-      </section>
-
-      <!-- STEP 4 -->
-      <section class="step" id="phone" data-q="Is it still my phone?">
-        <div class="eyebrow rise">Step 4 <span class="q">· Is it still my phone?</span></div>
-        <h2 class="rise">Yes. Calls, apps and the camera all still work.</h2>
-        <p class="lead rise">Agent-Ohm replaces your home screen, not your phone. Your dialer, messages, camera and every app are still there:
-          swipe up for the full app drawer. Press the home button and your computers are one look away.</p>
-        <figure class="rise" style="margin:36px 0 0; max-width:300px">
-          <div class="phone"><img src="/media/site/launcher_home.jpg"
-            alt="The Agent-Ohm Home tab: tiles for the Mesh, Brainstorm and Today, the usual apps (Camera, Chrome, Messages, Phone, Settings, Gmail) and the app dock."></div>
-          <figcaption class="phone-cap">The Agent-Ohm Home tab, December: the machines, a brainstorm space and today's items as tiles,
-            your usual apps beside them, and "swipe up for apps" for everything else.</figcaption>
-        </figure>
-      </section>
-
-      <!-- STEP 5 -->
-      <section class="step" id="proof" data-q="Show me.">
-        <div class="eyebrow rise">Step 5 <span class="q">· Show me.</span></div>
-        <h2 class="rise">What to look for in the recording.</h2>
-        <div class="grid g3">
-          <div class="card rise"><div class="tag">01 · 1:55 PM, 6 NOV</div><h4>Wi-Fi is off</h4>
-            <p>The phone pulls down its status shade: mobile data on, the Wi-Fi tile off. Everything after this goes over mobile data.</p></div>
-          <div class="card rise"><div class="tag">02 · LIVE</div><h4>A job typed on the phone</h4>
-            <p>A job is typed on the phone and sent to the PC at home. The answer streams back to the phone as it's written.</p></div>
-          <div class="card rise"><div class="tag">03 · ON THE PC</div><h4>The PC's own record</h4>
-            <p>The PC's log shows the job arriving from the phone (reference DLV-65a5dbad7a) and finishing there.</p></div>
-        </div>
-        <p class="footnote">Recorded on a Pixel 10 Pro Fold on 6 Nov 2026. Nothing cut.</p>
-      </section>
-
-      <!-- STEP 6 -->
-      <section class="step start" id="start" data-q="Can I have it?">
-        <div class="eyebrow rise">Step 6 <span class="q">· Can I have it?</span></div>
-        <h2 class="rise">It runs on our own phone every day. Want it for your team?</h2>
-        <p class="lead rise">The phone app is a working build we use daily. Tell us the job you want approved from a phone, and we'll show it running.</p>
-        <div class="cta-row rise">
-          <a class="cta main" href="mailto:info@agent-ohm.com?subject=The%20job%20we%20keep%20putting%20off">Tell us the job →</a>
-          <a class="cta" href="/">Back to Agent-Ohm</a>
-          <a class="cta" href="/orchestration/">When a take breaks</a>
-        </div>
-      </section>
-    </main>
+<header class="fn-header">
+  <div class="wrap">
+    <a class="fn-logo" href="/"><i></i>Agent-Ohm</a>
+    <button class="fn-menu" type="button" aria-expanded="false">Menu</button>
+    <nav class="fn-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/value/">What you get</a>
+      <a href="/agents/">How we check</a>
+      <a href="/app/" aria-current="page">Phone app</a>
+      <a href="/design-space/">Try it</a>
+      <a href="/engineers/">For engineers</a>
+      <a href="/personal/">For yourself</a>
+      <a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a>
+    </nav>
   </div>
+</header>
 
-  <footer>
-    <div class="wrap foot">
-      <span>AGENT-OHM © 2026 · AI AGENTS IN YOUR STACK, SIGNED OFF BY YOUR PEOPLE</span>
-      <span>AGENT-OHM.COM · <a href="mailto:info@agent-ohm.com">INFO@AGENT-OHM.COM</a></span>
+<main>
+  <section class="page-hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">Phone app</div>
+      <h1 class="reveal">Work keeps moving <em>when nobody's at the desk.</em></h1>
+      <p class="lead reveal">Agents get stuck waiting for a person. With Agent-Ohm the question goes to a phone instead: see which machines are on, hand them a job, and say yes or no when an agent needs a decision. <strong>It works on mobile data, from anywhere, not just on the office Wi-Fi.</strong></p>
+      <div class="frame reveal" style="margin-top:36px">
+        <div class="frame-bar"><i></i><i></i><i></i><span>Pixel 10 Pro Fold // Mobile data, Wi-Fi off // Unedited</span></div>
+        <video controls playsinline muted preload="none" poster="/media/site/cellular_poster.jpg" src="/app/media/cellular_receipt_45s.mp4"></video>
+      </div>
+      <p class="caption reveal">A 45-second screen recording on mobile data with Wi-Fi switched off: the phone sends a job to a computer at home and watches it happen.</p>
     </div>
-  </footer>
+  </section>
 
-  <script src="/kit/agent_ohm_kit.js"></script>
-  <script src="/kit/contact.js"></script>
+  <!-- WHAT IT DOES -->
+  <section class="section" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">What it does</div>
+        <h2 class="reveal">It buzzes when <em>an agent needs you.</em></h2>
+        <p class="lead reveal">Without it, an agent that needs an answer just waits. Agent-Ohm sends the question to the phone instead. <strong>It beeps, it buzzes, and the card shows you exactly what it's asking.</strong></p>
+      </div>
+
+      <div class="split" style="margin-bottom:56px">
+        <div class="phone-frame reveal">
+          <img src="/media/site/phone_ask_card.jpg" alt="A real ask on the phone: two links looked the same, so the agent asked which one, with a picture of the page and each choice numbered.">
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">When it isn't sure</div>
+          <h3>"Which one did you mean?"</h3>
+          <p class="lead" style="margin-top:12px">A real card from 7 Nov. Two links looked the same, so the agent asked, with a picture of the page and each choice numbered to match the buttons. One tap, and it clicked that link and checked the right page opened.</p>
+        </div>
+      </div>
+
+      <div class="split" style="margin-bottom:56px">
+        <div class="reveal">
+          <div class="eyebrow" style="color:var(--color-accent)">When it needs permission</div>
+          <h3>Allow, or deny, from wherever you are.</h3>
+          <p class="lead" style="margin-top:12px">When an agent on your computer hits something it needs permission for, the same card shows real buttons. Your tap goes straight to that computer, so the job carries on without you walking back to the desk.</p>
+        </div>
+        <div class="askmock reveal" role="img" aria-label="An example permission card">
+          <div class="h">AN AGENT IS ASKING</div>
+          <div class="q">Allow it to run a command on your PC?</div>
+          <div class="btns"><span>Allow</span><span>Always allow</span><span>Deny</span></div>
+        </div>
+      </div>
+
+      <div class="split" style="margin-bottom:56px">
+        <div class="phone-frame reveal">
+          <img src="/media/site/launcher_today.jpg" alt="The Today screen of the Agent-Ohm launcher: next event, what's due, which machines are on, what's running now, and the last approved job.">
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">At a glance</div>
+          <h3>One look tells you where everything stands.</h3>
+          <p class="lead" style="margin-top:12px">The Today screen shows what's next, what's due, which machines are on, what the agents are working on right now, and the last job a person approved. A voice button sits on top: say the job instead of typing it.</p>
+        </div>
+      </div>
+
+      <div class="grid g3" data-stagger>
+        <div class="card lift reveal"><span class="num">AT A GLANCE</span><h3>See which computers are on.</h3><p>The top of the home screen shows each machine: green when it's on, hollow when it's off.</p></div>
+        <div class="card lift reveal"><span class="num">GIVE IT A JOB</span><h3>Type a job from your pocket.</h3><p>Send a job to any of your computers and watch the answer come back to the phone as it's written.</p></div>
+        <div class="card lift reveal"><span class="num">APPROVE</span><h3>Say yes before anything goes out.</h3><p>Payments, posts, messages and anything else in your name wait for a fingerprint on the phone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY & PAIRING -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Is my phone safe?</div>
+        <h2 class="reveal">Your fingerprint is the key. <em>It never leaves the phone.</em></h2>
+        <p class="lead reveal">The app doesn't come with a master password inside it. It only joins your computers after you say yes at your PC and touch the fingerprint sensor.</p>
+      </div>
+      <ul class="promises grid g2" data-stagger>
+        <li class="reveal"><span class="mark">1</span><div><b>Paired by you, at your desk.</b><span>The phone shows a 6-digit code. You approve it at your PC, then confirm with your fingerprint. Only then can it talk to your computers.</span></div></li>
+        <li class="reveal"><span class="mark">2</span><div><b>Signed with a key locked in the phone's security chip.</b><span>Your approvals are signed by a key that stays in the phone's hardware. It can't be copied out.</span></div></li>
+        <li class="reveal"><span class="mark">3</span><div><b>Android's own lock screen stays in charge.</b><span>Agent-Ohm never draws over your lock screen. Lock your phone and everything waits for your fingerprint or PIN, the same as always.</span></div></li>
+        <li class="reveal"><span class="mark">4</span><div><b>Nothing private on the notification.</b><span>While the phone is locked, the alert only says an agent needs you. The question shows after you unlock.</span></div></li>
+      </ul>
+
+      <div class="card reveal" style="margin-top:28px">
+        <span class="num">AGENT VIEW</span>
+        <h3>Follow along without leaking what's on your machines.</h3>
+        <p>Agent View shows what your agents are saying, in plain chat. Before anything leaves your computer, keys, network addresses, email addresses and folder paths are swapped out, and the agents' private working notes stay hidden. So you can follow along from anywhere, or show the screen to someone, without leaking what's on your machines.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STILL YOUR PHONE -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="eyebrow">Is it still my phone?</div>
+        <h2>Yes. Calls, apps and the camera <em>all still work.</em></h2>
+        <p class="lead" style="margin-top:14px">Agent-Ohm replaces your home screen, not your phone. Your dialer, messages, camera and every app are still there: swipe up for the full app drawer. Press the home button and your computers are one look away.</p>
+        <p class="caption" style="margin-top:14px">The Agent-Ohm Home tab, December: the machines, a brainstorm space and today's items as tiles, your usual apps beside them, and "swipe up for apps" for everything else.</p>
+      </div>
+      <div class="phone-frame reveal">
+        <img src="/media/site/launcher_home.jpg" alt="The Agent-Ohm Home tab: tiles for the Mesh, Brainstorm and Today, the usual apps (Camera, Chrome, Messages, Phone, Settings, Gmail) and the app dock.">
+      </div>
+    </div>
+  </section>
+
+  <!-- RECORDING BEATS -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">What to look for in the recording</div>
+        <h2 class="reveal">Recorded on a Pixel 10 Pro Fold on 6 Nov 2026, <em>nothing cut.</em></h2>
+      </div>
+      <div class="grid g3" data-stagger>
+        <div class="card reveal"><span class="num">01 · 1:55 PM, 6 NOV</span><h3>Wi-Fi is off</h3><p>The phone pulls down its status shade: mobile data on, the Wi-Fi tile off. Everything after this goes over mobile data.</p></div>
+        <div class="card reveal"><span class="num">02 · LIVE</span><h3>A job typed on the phone</h3><p>A job is typed on the phone and sent to the PC at home. The answer streams back to the phone as it's written.</p></div>
+        <div class="card reveal"><span class="num">03 · ON THE PC</span><h3>The PC's own record</h3><p>The PC's log shows the job arriving from the phone (reference DLV-65a5dbad7a) and finishing there.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel cta-band reveal">
+        <div class="eyebrow">Can I have it?</div>
+        <h2 style="max-width:22ch">It runs on our own phone every day. <em style="color:#F2FBF5">Want it for your team?</em></h2>
+        <p class="lead" style="color:rgba(242,251,245,.88)">The phone app is a working build we use daily. Tell us the job you want approved from a phone, and we'll show it running.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="mailto:info@agent-ohm.com?subject=The%20job%20we%20keep%20putting%20off">Tell us the job &rarr;</a>
+          <a class="btn btn-ghost" href="/orchestration/" style="color:#F2FBF5;border-color:rgba(242,251,245,.45)">When a take breaks</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fn-footer big">
+  <div class="wrap">
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/engineers/">For engineers</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced.</span></div>
+  </div>
+</footer>
+
+<script src="/kit/forest.js"></script>
+<script src="/kit/contact.js"></script>
 </body>
 </html>

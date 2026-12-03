@@ -13,7 +13,7 @@
   --color-surface-3: #1D2622;
   --color-text: #E8EFEA;
   --color-text-dim: #A7B5AD;
-  --color-text-faint: #7C8A83;
+  --color-text-faint: #8F9D97;   /* >= 4.95:1 on every surface incl. hover (measured) */
   --color-primary: #6FCF97;
   --color-accent: #F5B544;
   --color-border: rgba(232, 239, 234, .10);
@@ -336,12 +336,12 @@ a.card:hover, .card.lift:hover { transform: translateY(-3px); border-color: rgba
 .win.dark .win-bar { background: rgba(255, 255, 255, .03); color: var(--color-text-faint); }
 .win-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(0, 0, 0, .18); }
 .win.dark .win-bar i { background: rgba(255, 255, 255, .14); }
-.win-bar .url { margin-left: 10px; flex: 1; background: rgba(0, 0, 0, .06); border-radius: 6px; padding: 5px 10px; font: 12px var(--font-data); color: #55625C; }
+.win-bar .url { margin-left: 10px; flex: 1; background: rgba(0, 0, 0, .06); border-radius: 6px; padding: 5px 10px; font: 12px var(--font-data); color: #4A5751; }
 .win.dark .win-bar .url { background: rgba(255, 255, 255, .05); color: var(--color-text-faint); }
-.badge-in { font: 700 11px var(--font-data); color: #1F7A4E; background: rgba(47, 107, 79, .12); border-radius: 999px; padding: 4px 9px; }
+.badge-in { font: 700 11px var(--font-data); color: #17603D; background: rgba(47, 107, 79, .12); border-radius: 999px; padding: 4px 9px; }
 .win-body { flex: 1; padding: 18px; display: grid; gap: 12px; align-content: start; position: relative; }
 .field { display: grid; gap: 5px; }
-.field > span { font: 600 11px var(--font-body); color: #55625C; text-transform: uppercase; letter-spacing: .08em; }
+.field > span { font: 600 11px var(--font-body); color: #4A5751; text-transform: uppercase; letter-spacing: .08em; }
 .field div { height: 36px; border-radius: 8px; background: #fff; border: 1px solid rgba(0, 0, 0, .1); padding: 8px 10px; font: 14px var(--font-data); color: #1B2420; overflow: hidden; white-space: nowrap; }
 .typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: 0; }
 .scene.on .typed { animation: fnType 1.4s steps(28, end) forwards; }
