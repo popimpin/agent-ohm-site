@@ -33,8 +33,7 @@
   $$('.ticker-track').forEach(function (t) { t.innerHTML += t.innerHTML; });
 
   /* ---- hero prompt: types real example jobs; submitting opens the contact form with the visitor's text ---- */
-  var prompt = $('.prompt');
-  if (prompt) {
+  $$('.prompt').forEach(function (prompt) {
     var ta = $('textarea', prompt), go = $('.go', prompt);
     var examples = (prompt.getAttribute('data-examples') || '').split('|').filter(Boolean);
     var typing = !reduce && examples.length, ex = 0, ch = 0, del = false, timer = null, touched = false;
@@ -57,7 +56,29 @@
     $$('.chip', prompt).forEach(function (c) {
       c.addEventListener('click', function () { touched = true; clearTimeout(timer); ta.value = c.getAttribute('data-fill') || c.textContent; ta.focus(); });
     });
-  }
+  });
+
+  /* ---- method stage: three live scenes, auto-advance every 7 s, click or arrow keys to choose ---- */
+  $$('.methods').forEach(function (box) {
+    var tabs = $$('.method-tab', box), scenes = $$('.scene', box), i = 0, t = null;
+    function show(n, user) {
+      i = (n + tabs.length) % tabs.length;
+      tabs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1;
+        var bar = $('.bar', b); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } });
+      scenes.forEach(function (s, k) { s.classList.remove('on'); if (k === i) { void s.offsetWidth; s.classList.add('on'); } });
+      clearTimeout(t); if (!reduce && !user) t = setTimeout(function () { show(i + 1); }, 7000);
+      if (user && !reduce) t = setTimeout(function () { show(i + 1); }, 14000);
+    }
+    tabs.forEach(function (b, k) {
+      b.addEventListener('click', function () { show(k, true); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); show(i + 1, true); tabs[i].focus(); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1, true); tabs[i].focus(); } });
+    });
+    if ('IntersectionObserver' in window) {
+      var started = false;
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting && !started) { started = true; show(0); } }, { threshold: 0.3 }).observe(box);
+    } else show(0);
+  });
 
   /* ---- signature: particle statement (scroll-driven, ~2,000 particles form each sentence) ---- */
   var st = $('.statement');

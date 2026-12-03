@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What you get — Agent-Ohm</title>
+  <meta name="description" content="Four jobs Agent-Ohm agents did, each with its video and its receipt: a contract-vs-billing audit, a four-machine run approved from a phone, a 19-minute clean-room site build, and verified research for under a cent.">
+  <link rel="canonical" href="https://agent-ohm.com/value/">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kit/forest.css">
+</head>
+<body>
+
+<header class="fn-header">
+  <div class="wrap">
+    <a class="fn-logo" href="/"><i></i>Agent-Ohm</a>
+    <button class="fn-menu" type="button" aria-expanded="false">Menu</button>
+    <nav class="fn-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/value/" aria-current="page">What you get</a>
+      <a href="/agents/">How we check</a>
+      <a href="/app/">Phone app</a>
+      <a href="/design-space/">Try it</a>
+      <a href="/posts/">Posts</a>
+      <a href="/methods/post03/">For your engineers</a>
+      <a href="/personal/">For yourself</a>
+      <a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">What you get</div>
+      <h1 class="reveal">Four jobs, <em>four receipts.</em></h1>
+      <p class="lead reveal">Each one is real work, recorded as it happened, with the numbers that came out of it. Money found, a whole job run from a phone, hours given back, and research that costs less than a cent.</p>
+      <div class="chips" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="chip" href="#audit" style="text-decoration:none">01 Money you were missing</a>
+        <a class="chip" href="#run" style="text-decoration:none">02 No babysitter</a>
+        <a class="chip" href="#build" style="text-decoration:none">03 Hours back</a>
+        <a class="chip" href="#research" style="text-decoration:none">04 Research for under a cent</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 AUDIT -->
+  <section class="section" id="audit" style="padding-top:24px">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">01 · Money you were missing</div>
+          <h2 class="reveal">What your contracts say <em>and your billing doesn't.</em></h2>
+          <p class="lead reveal">It reads the signed order form, checks it against what your CRM and Stripe will actually charge, and shows every gap. The arithmetic is done by code, not guessed by a model, so the number your finance lead sees is a number they can check.</p>
+        </div>
+        <div class="slip reveal" style="--r:-.6deg;max-width:380px"><div class="hd"><b>BILLING AUDIT</b><span>sample order form</span></div><div class="ln"><span>Signed on the form</span><span>$24,500.00</span></div><div class="ln"><span>Scheduled to bill</span><span>$16,800.00</span></div><div class="ln"><span>Seat price + count mismatch</span><span>$4,200.00</span></div><div class="ln"><span>Onboarding fee never billed</span><span>$3,500.00</span></div><div class="ln"><span>Also: payment terms, renewal clause</span><span>2 flags</span></div><div class="tot"><span>CAUGHT</span><span>$7,700</span></div><div class="ft">every flag points to its line in the PDF</div></div>
+      </div>
+      <div class="cinema reveal">
+        <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Contract vs billing audit · sample data</span></div>
+          <video controls playsinline preload="metadata" poster="/media/audit_demo_poster.jpg"><source src="/media/audit_demo.mp4" type="video/mp4"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 RUN IT -->
+  <section class="section cinema" id="run" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow reveal">02 · No babysitter</div>
+        <h2 class="reveal">Two words from a phone. <em>Four machines do the rest.</em></h2>
+        <p class="lead reveal">One computer makes the images, another builds and publishes the page, the agent checks it went live, and the only human step is a fingerprint.</p>
+      </div>
+      <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>The full run · 2:39</span><a class="tag" href="https://youtu.be/xX7QwnZ5QRE">Unedited take &nearr;</a></div>
+        <video controls playsinline preload="none" poster="/media/take2_full_run_poster.jpg"><source src="/media/take2_full_run.mp4" type="video/mp4"></video></div>
+      <div class="grid g4" style="margin-top:28px" data-stagger>
+        <div class="card reveal receipt"><span class="k">Makes room</span><span class="v">22 GB</span>freed on the mini PC's graphics chip, drawn in 7.7 s, then the model put back in 42.6 s.</div>
+        <div class="card reveal receipt"><span class="k">Never blind</span><span class="v">1 ask</span>The phone shows the exact change before anything ships: the commit, the files, where they go.</div>
+        <div class="card reveal receipt"><span class="k">Signed</span><span class="v">15:03:06</span>The fingerprint approval, the only human action in the take. Signed with a key that never leaves the phone.</div>
+        <div class="card reveal receipt"><span class="k">Live</span><span class="v">39 s</span>from the push to the page being live, checked by the agent.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 CLEAN-ROOM BUILD -->
+  <section class="section" id="build" style="padding-top:0">
+    <div class="wrap split flip" style="align-items:start">
+      <div class="stick-col">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow reveal">03 · Hours back</div>
+          <h2 class="reveal">An Awwwards site as the reference. <em>Its own build in 19 minutes.</em></h2>
+          <p class="lead reveal">A clean-room build: the agent was given the reference only and built its own version from scratch, with ink-wash mountains, falling petals and scroll reveals. One line to start, one correction from a person, nothing cut.</p>
+        </div>
+        <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>19 min 47 s, shown at 20×</span></div>
+          <video autoplay muted loop playsinline preload="none" poster="/media/kigo_19min_poster.jpg"><source src="/media/kigo_19min_timelapse.mp4" type="video/mp4"></video></div>
+      </div>
+      <ol class="timeline" data-stagger>
+        <li class="reveal"><span class="dot">08:28</span><div class="body"><span class="k">The ask</span><h4>One reference link and one line</h4><p>"this is a hard one, take your time".</p></div></li>
+        <li class="reveal"><span class="dot">08:38</span><div class="body"><span class="k">The correction</span><h4>The only other instruction</h4><p>"so its just the falling petals and scroll reveals that were missed, otherwise fantastic".</p></div></li>
+        <li class="reveal"><span class="dot">08:44</span><div class="body"><span class="k">The real bug</span><h4>Two animations fought over one petal</h4><p>So they froze. It split the movement into two layers.</p></div></li>
+        <li class="reveal"><span class="dot">08:48</span><div class="body"><span class="k">Live on screen</span><h4>The page updates while you watch</h4><p>9 files, +1,186 / −523 lines.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 RESEARCH -->
+  <section class="section" id="research" style="padding-top:0">
+    <div class="wrap split">
+      <div class="cinema reveal">
+        <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Real Chrome, 1× speed · ends on the receipt</span></div>
+          <video controls playsinline preload="metadata" poster="/media/flight_research_poster.jpg"><source src="/media/flight_research.mp4" type="video/mp4"></video></div>
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">04 · Research for under a cent</div>
+          <h2 class="reveal">Finds the answer, checks it, <em>and shows the bill.</em></h2>
+          <p class="lead reveal">Asked for the cheapest nonstop flight from Toronto to Vancouver in December 2026, a cloud model drove a real Chrome: it read the whole month's prices, then opened the cheapest dates to confirm them live.</p>
+        </div>
+        <div class="slip reveal" style="--r:.6deg;max-width:380px"><span class="stamp">VERIFIED</span><div class="hd"><b>FLIGHT RESEARCH</b><span>the run's own log</span></div><div class="ln"><span>Answer</span><span>C$167 nonstop</span></div><div class="ln"><span>Steps the model chose</span><span>4</span></div><div class="ln"><span>Tokens</span><span>9,006</span></div><div class="tot"><span>COMPUTE</span><span>$0.003854</span></div><div class="ft">under half a cent for the whole job</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="hero-glow"></div>
+    <div class="wrap" style="display:grid;justify-items:center;gap:22px">
+      <div class="eyebrow reveal">Your turn</div>
+      <h2 class="reveal">Which job should be <em>receipt number five?</em></h2>
+      <form class="prompt reveal" onsubmit="return false" data-examples="Our contracts and our billing never quite match|We copy numbers between three dashboards every Friday">
+        <label for="valueJob">Describe the job your team keeps putting off</label>
+        <textarea id="valueJob" rows="2" aria-label="Describe the job your team keeps putting off"></textarea>
+        <div class="row"><div class="chips"><span class="hero-note">Goes straight to a person. Nothing is stored on this site.</span></div><button class="go" type="button" aria-label="Send this job to Agent-Ohm">&rarr;</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="fn-footer big">
+  <div class="wrap">
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/posts/">Posts</a></li><li><a href="/methods/post03/">For your engineers</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced.</span></div>
+  </div>
+</footer>
+
+<script src="/kit/forest.js"></script>
+<script src="/kit/contact.js"></script>
+</body>
+</html>

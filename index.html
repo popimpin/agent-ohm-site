@@ -155,7 +155,7 @@
     </div>
   </section>
 
-  <!-- THREE WAYS -->
+  <!-- THREE WAYS: one stage, three live scenes -->
   <section class="section" id="fit" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
@@ -163,60 +163,126 @@
         <h2 class="reveal">Three ways it works the web. <em>Pick the one that fits the job.</em></h2>
         <p class="lead reveal">No rip-and-replace and no new platform to learn. Most setups take an afternoon, depending on your stack.</p>
       </div>
-      <div class="grid g3" data-stagger>
-        <div class="card lift reveal"><span class="num">ITS OWN BROWSER</span><h3>Signed in to the tools you hand it.</h3><p>It works dashboards the way a person would. We set up the database for our next build through one, step by step.</p></div>
-        <div class="card lift reveal"><span class="num">IN THE BACKGROUND</span><h3>No window, no login needed.</h3><p>A headless browser for checks and research: testing pages, screenshots, confirming a site works on a phone.</p></div>
-        <div class="card lift reveal"><span class="num">IN YOUR BROWSER</span><h3>Your Chrome, your click.</h3><p>It reads the page you're on and proposes the next step. Anything that writes, spends or can't be undone waits for you.</p></div>
+      <div class="methods reveal">
+        <div class="method-tabs" role="tablist" aria-label="Three ways it works the web">
+          <button class="method-tab" role="tab" aria-selected="true"><span class="k">01 · ITS OWN BROWSER</span><b>Signed in for you</b><p>It works the dashboards you hand it, the way a person would.</p><span class="bar"></span></button>
+          <button class="method-tab" role="tab" aria-selected="false"><span class="k">02 · IN THE BACKGROUND</span><b>No window at all</b><p>Checks and research that need no login, run headless.</p><span class="bar"></span></button>
+          <button class="method-tab" role="tab" aria-selected="false"><span class="k">03 · IN YOUR BROWSER</span><b>Your Chrome, your click</b><p>It proposes. Anything that writes or spends waits for you.</p><span class="bar"></span></button>
+        </div>
+        <div class="stage" aria-live="polite">
+          <div class="scene on" role="tabpanel">
+            <div class="win">
+              <div class="win-bar"><i></i><i></i><i></i><span class="url">your-billing-tool / invoices / new</span><span class="badge-in">● signed in</span></div>
+              <div class="win-body">
+                <div class="field"><span>Customer</span><div><span class="typed">Northstar Logistics (sample)</span></div></div>
+                <div class="field"><span>Seats on the signed order form</span><div><span class="typed d2">30 × $45.00 / month</span></div></div>
+                <div class="field"><span>Note</span><div><span class="typed d3">Was billing 25 × $40.00 - fixed</span></div></div>
+                <span class="win-btn">Save invoice draft</span>
+                <svg class="agent-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#1F7A4E" stroke="#fff" stroke-width="1.4"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="scene" role="tabpanel">
+            <div class="win dark">
+              <div class="win-bar"><i></i><i></i><i></i><span class="url">headless · no window · 390 px phone view</span></div>
+              <div class="win-body log">
+                <div style="--d:0"><span class="dim">›</span> open each new signup's company site</div>
+                <div style="--d:1"><span class="ok">✓</span> page loads on a phone in 1.9 s</div>
+                <div style="--d:2"><span class="ok">✓</span> main button opens the signup form</div>
+                <div style="--d:3"><span class="ok">✓</span> nothing runs off the screen sideways</div>
+                <div style="--d:4"><span style="color:var(--color-accent)">!</span> 1 console error, flagged for the sales call</div>
+                <div style="--d:5"><span class="ok">✓</span> 3 screenshots saved to your drive</div>
+                <div class="thumbs"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="scene" role="tabpanel">
+            <div class="win">
+              <div class="win-bar"><i></i><i></i><i></i><span class="url">supplier-portal / quotes / this week</span></div>
+              <div class="win-body">
+                <div class="shop-row"><i></i><span>Supplier A · 500 units</span><b>$468</b></div>
+                <div class="shop-row hl"><i></i><span>Supplier B · 500 units</span><b>$412</b></div>
+                <div class="shop-row"><i></i><span>Supplier C · 500 units</span><b>$455</b></div>
+              </div>
+            </div>
+            <div class="proposal">
+              <div class="who">WAITING FOR YOUR CLICK</div>
+              <p>Add the cheapest quote (Supplier B, $412) to this week's order?</p>
+              <div class="btns2"><span>Approve</span><span>Not now</span></div>
+            </div>
+          </div>
+        </div>
       </div>
+      <p class="caption reveal">Illustrations of each way of working, with sample data.</p>
     </div>
   </section>
 
-  <!-- NO-PORTAL PANEL -->
-  <section class="section" style="padding-top:0">
+  <!-- NO PORTAL: the boundary, drawn -->
+  <section class="section" id="data" style="padding-top:0">
     <div class="wrap">
-      <div class="panel reveal">
-        <div class="eyebrow">Your data</div>
-        <h2 style="margin:14px 0 16px;max-width:18ch">There is no Agent-Ohm portal.</h2>
-        <p class="lead" style="color:rgba(242,251,245,.85)">Your data never leaves your machines to reach us. Jobs run on your own computers by default, and a cloud AI is used only when you choose it, for that job.</p>
+      <div class="section-head">
+        <div class="eyebrow reveal">Your data</div>
+        <h2 class="reveal">There is no Agent-Ohm portal. <em>Your data stays inside the line.</em></h2>
+        <p class="lead reveal">Jobs run on your own machines by default, and a cloud AI is used only when you choose it, for that job. Nothing crosses to us.</p>
+      </div>
+      <div class="boundary reveal">
+        <div class="yours">
+          <span class="tagline">YOUR MACHINES</span>
+          <div class="nodes">
+            <div class="packets" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="node"><b>Laptop</b><span>the screen work</span></div>
+            <div class="node"><b>Server or mini PC</b><span>the heavy jobs</span></div>
+            <div class="node"><b>Phone</b><span>the key: approvals</span></div>
+            <div class="node data"><b>Your files, accounts and records</b><span>stay here</span></div>
+          </div>
+        </div>
+        <div class="cut" aria-hidden="true"></div>
+        <div class="outside"><span class="eyebrow faint">Outside</span><b>Agent-Ohm</b><span>No portal. No copy of your data.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- RECEIPTS WALL (every number with its source) -->
-  <section class="section" id="receipts">
+  <!-- RECEIPTS: actual slips -->
+  <section class="section" id="receipts" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow reveal">Receipts, not testimonials</div>
         <h2 class="reveal">Every number here has <em>a source you can check.</em></h2>
       </div>
-      <div class="grid g3" data-stagger>
-        <div class="card reveal receipt"><span class="k">Billing audit · sample order form</span><span class="v">$7,700</span>caught: a seat-price mismatch and an onboarding fee missing from billing.<span class="src">$24,500 signed vs $16,800 scheduled · reproducible demo</span></div>
-        <div class="card reveal receipt"><span class="k">Flight research · real Chrome</span><span class="v">$0.003854</span>compute for the whole job: 4 steps, 9,006 tokens, answer C$167 nonstop.<span class="src">The run's own log, shown at the end of the video</span></div>
-        <div class="card reveal receipt"><span class="k">Clean-room build</span><span class="v">19:47</span>from an Awwwards reference to its own finished page, one correction from a person.<span class="src">Full session time-lapse, nothing cut</span></div>
-        <div class="card reveal receipt"><span class="k">“Run it” · four machines</span><span class="v">39 s</span>from the fingerprint approval (15:03:06.83) to the page being live.<span class="src">Unedited take on YouTube</span></div>
-        <div class="card reveal receipt"><span class="k">Our open-source approval layer</span><span class="v">446</span>tests run on every push, Linux and Windows. Green, and proven able to fail.<span class="src">Public CI on github.com/popimpin/ohm1</span></div>
-        <div class="card reveal receipt"><span class="k">This site</span><span class="v">27 min</span>to redesign it for a new direction, nine pages, request to last commit.<span class="src">Session log + git history</span></div>
+      <div class="slips" data-stagger>
+        <div class="slip reveal"><div class="hd"><b>BILLING AUDIT</b><span>sample order form</span></div><div class="ln"><span>Signed on the form</span><span>$24,500.00</span></div><div class="ln"><span>Scheduled to bill</span><span>$16,800.00</span></div><div class="ln"><span>Flags raised</span><span>4</span></div><div class="tot"><span>CAUGHT</span><span>$7,700</span></div><div class="ft">source: reproducible demo, every flag pinned to its PDF line</div></div>
+        <div class="slip reveal"><span class="stamp">VERIFIED</span><div class="hd"><b>FLIGHT RESEARCH</b><span>real Chrome, 1× speed</span></div><div class="ln"><span>Answer</span><span>C$167 nonstop</span></div><div class="ln"><span>Steps the model chose</span><span>4</span></div><div class="ln"><span>Tokens</span><span>9,006</span></div><div class="tot"><span>COMPUTE</span><span>$0.0039</span></div><div class="ft">source: the run's own log ($0.003854)</div></div>
+        <div class="slip reveal"><div class="hd"><b>CLEAN-ROOM BUILD</b><span>Awwwards site as the reference</span></div><div class="ln"><span>Instructions</span><span>1 line</span></div><div class="ln"><span>Corrections</span><span>1</span></div><div class="ln"><span>Cuts in the video</span><span>0</span></div><div class="tot"><span>TIME</span><span>19:47</span></div><div class="ft">source: full session time-lapse</div></div>
+        <div class="slip reveal"><div class="hd"><b>"RUN IT"</b><span>four machines, one phone</span></div><div class="ln"><span>Freed on the mini PC</span><span>22 GB</span></div><div class="ln"><span>Drawing</span><span>7.7 s</span></div><div class="ln"><span>Model put back</span><span>42.6 s</span></div><div class="tot"><span>FINGERPRINT → LIVE</span><span>39 s</span></div><div class="ft">source: unedited take on YouTube</div></div>
+        <div class="slip reveal"><span class="stamp">GREEN</span><div class="hd"><b>OPEN-SOURCE CI</b><span>our approval layer, public</span></div><div class="ln"><span>Platforms</span><span>Linux + Windows</span></div><div class="ln"><span>Proven able to fail</span><span>yes</span></div><div class="ln"><span>Jobs per push</span><span>5</span></div><div class="tot"><span>TESTS</span><span>446</span></div><div class="ft">source: github.com/popimpin/ohm1 Actions</div></div>
+        <div class="slip reveal"><div class="hd"><b>THIS SITE</b><span>redesign for a new direction</span></div><div class="ln"><span>Pages rewritten</span><span>9</span></div><div class="ln"><span>Measured from</span><span>request</span></div><div class="ln"><span>Measured to</span><span>last commit</span></div><div class="tot"><span>TIME</span><span>27 min</span></div><div class="ft">source: session log + git history</div></div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="section">
-    <div class="wrap">
-      <div class="panel cta-band reveal">
-        <div class="eyebrow">Tell us the job</div>
-        <h2 style="max-width:20ch">Tell us the job. <em style="color:#F2FBF5">We'll show you it running.</em></h2>
-        <p class="lead" style="color:rgba(242,251,245,.85)">Pick the one job that costs your team the most time or money. We build the agent into your stack, you watch it run on your own data, and your people approve what matters.</p>
-        <div class="btns"><a class="btn btn-primary" href="mailto:info@agent-ohm.com?subject=The%20job%20we%20keep%20putting%20off">Tell us the job &rarr;</a><a class="btn btn-ghost" href="/agents/" style="color:#F2FBF5;border-color:rgba(242,251,245,.4)">How we check</a></div>
-      </div>
+  <!-- CLOSING: end on the action -->
+  <section class="closing" id="start">
+    <div class="hero-glow"></div>
+    <div class="wrap" style="display:grid;justify-items:center;gap:22px">
+      <div class="eyebrow reveal">Tell us the job</div>
+      <h2 class="reveal">What should your team <em>stop doing by hand?</em></h2>
+      <p class="lead reveal" style="text-align:center">We build the agent into your stack, you watch it run on your own data, and your people approve what matters.</p>
+      <form class="prompt reveal" onsubmit="return false" data-examples="Our contracts and our billing never quite match|We copy numbers between three dashboards every Friday|Every new lead needs their company site checked before a call">
+        <label for="closeJob">Describe the job your team keeps putting off</label>
+        <textarea id="closeJob" rows="2" aria-label="Describe the job your team keeps putting off"></textarea>
+        <div class="row"><div class="chips"><span class="hero-note">Goes straight to a person. Nothing is stored on this site.</span></div><button class="go" type="button" aria-label="Send this job to Agent-Ohm">&rarr;</button></div>
+      </form>
     </div>
   </section>
 </main>
 
-<footer class="fn-footer">
+<footer class="fn-footer big">
   <div class="wrap">
-    <span>Agent-Ohm © 2026 · AI agents in your stack, signed off by your people</span>
-    <nav aria-label="Footer"><a href="/value/">What you get</a><a href="/agents/">How we check</a><a href="/orchestration/">When it breaks</a><a href="/posts/">Posts</a><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></nav>
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/posts/">Posts</a></li><li><a href="/methods/post03/">For your engineers</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced.</span></div>
   </div>
 </footer>
 
