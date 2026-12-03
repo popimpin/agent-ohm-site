@@ -74,6 +74,8 @@
     }
   });
   document.addEventListener('keydown', function (e) { if (!back.hidden && e.key === 'Escape') close(); });
+  // Hook for other scripts (2026-12-03): the home hero's prompt box opens the form with the visitor's text already in it.
+  window.ohmContact = { open: function (subj, text) { open(subj); if (text) $('#ocMsg').value = text; } };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="mailto:' + TO + '"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
