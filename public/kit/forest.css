@@ -562,3 +562,18 @@ a.card:hover, .card.lift:hover { transform: translateY(-3px); border-color: rgba
 .site-nav { flex-wrap: wrap; }
 @media (max-width: 600px) { .site-nav span:not(.sbtn) { display: none; } }
 @media (max-width: 600px) { .rr-stamp { top: auto; bottom: 120px; right: 12px; } }
+
+/* ---------- "this site is the proof": the prompts that built it ---------- */
+.proof-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.velocity { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.velocity .card { padding: 22px; } .velocity .big { font-size: clamp(34px, 3.6vw, 48px); white-space: nowrap; }
+.velocity .card p { font-size: 14px; }
+.prompt-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.prompt-log li { display: grid; gap: 10px; }
+.said { position: relative; background: var(--color-surface-2); border: 1px solid var(--color-border-strong); border-radius: 16px 16px 16px 4px; padding: 14px 18px; max-width: 92%; }
+.said .ts { font: 700 11px var(--font-data); letter-spacing: .12em; color: var(--color-text-faint); margin-bottom: 6px; display: flex; gap: 10px; }
+.said .ts b { color: var(--color-primary); font-weight: 700; }
+.said p { color: var(--color-text); font-size: 15px; line-height: 1.55; }
+.made { justify-self: end; max-width: 88%; border-radius: 16px 16px 4px 16px; padding: 12px 16px; background: rgba(111, 207, 151, .08); border: 1px solid rgba(111, 207, 151, .3); font-size: 14px; color: var(--color-text-dim); }
+.made b { color: var(--color-primary); font: 700 11px var(--font-data); letter-spacing: .12em; display: block; margin-bottom: 4px; }
+@media (max-width: 900px) { .proof-grid { grid-template-columns: 1fr; } }
