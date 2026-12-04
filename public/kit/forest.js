@@ -32,6 +32,17 @@
   /* ---- receipts ticker: duplicate the track once so the loop is seamless ---- */
   $$('.ticker-track').forEach(function (t) { t.innerHTML += t.innerHTML; });
 
+  /* ---- hero waves: a travelling pulse on each line (skipped under reduced motion) ---- */
+  if (!reduce) {
+    Array.prototype.forEach.call(document.querySelectorAll('.hero-art path'), function (path, i) {
+      var p = path.cloneNode(false);
+      p.setAttribute('class', 'pulse'); p.setAttribute('pathLength', '1000');
+      p.style.animationDuration = (5.5 + (i * 1.7) % 4).toFixed(1) + 's';
+      p.style.animationDelay = (-((i * 2.3) % 7)).toFixed(1) + 's';
+      path.parentNode.appendChild(p);
+    });
+  }
+
   /* ---- hero prompt: types real example jobs; submitting opens the contact form with the visitor's text ---- */
   $$('.prompt').forEach(function (prompt) {
     var ta = $('textarea', prompt), go = $('.go', prompt);
