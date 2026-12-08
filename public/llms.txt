@@ -1,0 +1,27 @@
+# Agent-Ohm
+
+> AI agents that drop into the stack your team already runs. You see every step they take, and nothing that spends money or speaks for you goes out until a person signs off. There is no Agent-Ohm portal: jobs run on your own machines by default.
+
+Machine-readable action manual: [/.well-known/agent-actions.json](/.well-known/agent-actions.json)
+
+## Page Map
+
+- [Home](/) — Overview of Agent-Ohm, data boundary (no portal), receipts, site build log, and plain-chat control test.
+- [What you get](/value/) — Four jobs, four receipts with measured numbers and sources.
+- [How we check](/agents/) — Two-agent verification: Claude keeps the judgement and checks the work against real files and data; agy does the bulk building.
+- [Phone app](/app/) — Approvals on your phone so work keeps moving when nobody is at the desk.
+- [Try it](/design-space/) — Live client review room where edits and approvals sync across screens.
+- [For engineers](/engineers/) — Shipped open-source code, pipelines with their gates, ML findings, and engineering posts.
+- [For yourself](/personal/) — One AI helper for the computers you already own.
+- [When a take breaks](/orchestration/) — Real run that broke on camera and how the system recovered.
+- [Posts](/posts/) — Redirects to [For engineers](/engineers/), where the posts now live.
+- [Plain-chat control receipt](/receipts/plain-chat-2026-12-03.json) — Word-for-word JSON log of the three plain-chat control conversations.
+
+## Key Facts (Each Linked to Its Source Page)
+
+- Billing audit demo caught $7,700 in missing billing ($24,500.00 signed vs. $16,800.00 scheduled) — [What you get](/value/).
+- Flight research run in real Chrome found C$167 nonstop in 4 steps using 9,006 tokens ($0.0039 compute) — [Home](/), [What you get](/value/).
+- Plain-chat control test (the same 5 prompts pasted verbatim with no system, no tools, no files): Kimi K3.1 Pro produced 0 pages, DeepSeek V4 Pro produced 0 pages, and GLM 5.4 produced 1 section (with two empty replies first); Agent-Ohm built 10 pages in 1h 49m from those 5 prompts (246 words) — [Home](/).
+- Open-source approval layer Ohm1 runs 446 tests on every push across Linux and Windows — [For engineers](/engineers/).
+- Two-agent check: Claude checks the result against real files and data while agy does the bulk building, and only the person in charge gives approvals — [How we check](/agents/).
+- Posts moved to the engineering deep dives page — [Posts](/posts/).
