@@ -121,14 +121,6 @@ export default {
     const m = new URL(request.url).pathname.match(ROOM);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(request);
     const res = await env.ASSETS.fetch(request);
-    const out = await withRanges(request, res);
-    const ct = (out.headers.get('Content-Type') || '').toLowerCase();
-    if (ct.includes('text/html')) {
-      const h = new Headers(out.headers);
-      h.append('Link', '</llms.txt>; rel="alternate"; type="text/markdown"');
-      h.append('Link', '</.well-known/agent-actions.json>; rel="describedby"; type="application/json"');
-      return new Response(out.body, { status: out.status, statusText: out.statusText, headers: h });
-    }
-    return out;
+    return withRanges(request, res);
   },
 };
