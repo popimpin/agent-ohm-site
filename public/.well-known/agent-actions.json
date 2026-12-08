@@ -5,7 +5,6 @@
   "sourceUrl": "https://agent-ohm.com/",
   "pageTitle": "Agent-Ohm — AI agents that take a job off your team",
   "generator": "dom-drafter/deterministic-v1 + human-review",
-  "authorizationProtocol": "ohm-authz/v1",
   "llmsTxt": "/llms.txt",
   "actions": [
     {
@@ -13,10 +12,21 @@
       "status": "reviewed",
       "purpose": "Read the Agent-Ohm home page: overview, data boundary, receipts, site build log, and plain-chat control test.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -24,10 +34,21 @@
       "status": "reviewed",
       "purpose": "Read the four jobs and four receipts with measured numbers and sources.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/value/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/value/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -35,10 +56,21 @@
       "status": "reviewed",
       "purpose": "Read how one agent (Claude) checks another agent's (agy) work against real files and data.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/agents/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/agents/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -46,10 +78,21 @@
       "status": "reviewed",
       "purpose": "Read about mobile approvals on your phone.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/app/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/app/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -57,10 +100,21 @@
       "status": "reviewed",
       "purpose": "Open the live client review room page.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/design-space/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/design-space/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -68,10 +122,21 @@
       "status": "reviewed",
       "purpose": "Read shipped code, pipelines with gates, ML findings, and engineering posts.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/engineers/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/engineers/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -79,10 +144,21 @@
       "status": "reviewed",
       "purpose": "Read about Agent-Ohm for personal machines.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/personal/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/personal/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -90,10 +166,21 @@
       "status": "reviewed",
       "purpose": "Read how a broken run was diagnosed and fixed on camera.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/orchestration/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/orchestration/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -101,10 +188,21 @@
       "status": "reviewed",
       "purpose": "Read the posts pointer page (points to /engineers/).",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/posts/" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+      "endpoint": {
+        "method": "GET",
+        "path": "/posts/"
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
       "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
+      "authorization": {
+        "required": false,
+        "protocol": "none"
+      },
       "verify": null
     },
     {
@@ -112,38 +210,22 @@
       "status": "reviewed",
       "purpose": "Read the full JSON receipt of the plain-chat control test.",
       "effect": "read",
-      "endpoint": { "method": "GET", "path": "/receipts/plain-chat-2026-12-03.json" },
-      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
-      "preconditions": [],
-      "authorization": { "required": false, "protocol": "none" },
-      "verify": null
-    },
-    {
-      "name": "review_room_edit",
-      "status": "reviewed",
-      "purpose": "Send a live review-room edit to connected screens in /design-space/.",
-      "effect": "write",
-      "endpoint": { "method": "POST", "path": "/api/room/{code}" },
+      "endpoint": {
+        "method": "GET",
+        "path": "/receipts/plain-chat-2026-12-03.json"
+      },
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "properties": {
-          "code": { "type": "string", "pattern": "^[a-z0-9]{6}$" },
-          "headline": { "type": "string", "maxLength": 60 }
-        },
-        "required": ["code"]
+        "properties": {},
+        "required": []
       },
-      "preconditions": ["Open WebSocket room session"],
+      "preconditions": [],
       "authorization": {
-        "required": true,
-        "protocol": "ohm-authz/v1",
-        "header": "Ohm-Authorization",
-        "challengeEndpoint": "/authz/challenge"
+        "required": false,
+        "protocol": "none"
       },
-      "verify": {
-        "action": "ack",
-        "note": "Room returns ack from peer screens."
-      }
+      "verify": null
     }
   ]
 }
