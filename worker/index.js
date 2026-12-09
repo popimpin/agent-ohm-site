@@ -116,10 +116,40 @@ async function withRanges(request, res) {
   return new Response(buf.slice(start, end + 1), { status: 206, headers: h });
 }
 
+// Agents first (2026-12-09): an agent that lands on the home page gets the manual (/llms.txt) instead of ~100 KB of
+// HTML. Only the home page runs this (run_worker_first lists "/"); every other page still points to the manual with
+// the Link header and head tag. Browsers, search crawlers and link-preview bots (Slack, X, LinkedIn cards) get the
+// HTML: they are NOT in AGENT_UA, and anything asking for text/html first is treated as a browser.
+const AGENT_UA = /(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|Claude-Web|PerplexityBot|Perplexity-User|MistralAI-User|cohere-ai|DuckAssistBot|YouBot|meta-externalagent|Amazonbot|Bytespider|CCBot|python-requests|python-httpx|aiohttp|axios|node-fetch|undici|Go-http-client|curl\/|Wget|libwww-perl)/i;
+
+function wantsManual(request) {
+  const accept = (request.headers.get('Accept') || '').toLowerCase();
+  if (/text\/markdown|text\/x-markdown/.test(accept)) return true;          // asked for markdown by name
+  if (accept.includes('text/html') && !AGENT_UA.test(request.headers.get('User-Agent') || '')) return false;
+  return AGENT_UA.test(request.headers.get('User-Agent') || '');
+}
+
 export default {
   async fetch(request, env) {
-    const m = new URL(request.url).pathname.match(ROOM);
+    const url = new URL(request.url);
+    const m = url.pathname.match(ROOM);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(request);
+    if ((url.pathname === '/' || url.pathname === '/index.html') && (request.method === 'GET' || request.method === 'HEAD')) {
+      if (wantsManual(request)) {
+        const md = await env.ASSETS.fetch(new Request(new URL('/llms.txt', url), { method: request.method }));
+        if (md.ok) {
+          const h = new Headers(md.headers);
+          h.set('Content-Type', 'text/markdown; charset=utf-8');
+          h.set('Vary', 'Accept, User-Agent');
+          h.set('Content-Location', '/llms.txt');
+          h.set('Link', '</>; rel="alternate"; type="text/html", </.well-known/agent-actions.json>; rel="describedby"; type="application/json"');
+          return new Response(md.body, { status: 200, headers: h });
+        }
+      }
+      const page = await env.ASSETS.fetch(request);
+      const h = new Headers(page.headers); h.set('Vary', 'Accept, User-Agent');
+      return new Response(page.body, { status: page.status, headers: h });
+    }
     const res = await env.ASSETS.fetch(request);
     return withRanges(request, res);
   },
