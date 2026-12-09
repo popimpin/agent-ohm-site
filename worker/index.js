@@ -120,7 +120,7 @@ async function withRanges(request, res) {
 // HTML. Only the home page runs this (run_worker_first lists "/"); every other page still points to the manual with
 // the Link header and head tag. Browsers, search crawlers and link-preview bots (Slack, X, LinkedIn cards) get the
 // HTML: they are NOT in AGENT_UA, and anything asking for text/html first is treated as a browser.
-const AGENT_UA = /(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|Claude-Web|PerplexityBot|Perplexity-User|MistralAI-User|cohere-ai|DuckAssistBot|YouBot|meta-externalagent|Amazonbot|Bytespider|CCBot|python-requests|python-httpx|aiohttp|axios|node-fetch|undici|Go-http-client|curl\/|Wget|libwww-perl)/i;
+const AGENT_UA = /(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|Claude-Web|PerplexityBot|Perplexity-User|MistralAI-User|cohere-ai|DuckAssistBot|YouBot|meta-externalagent|Amazonbot|Bytespider|CCBot|python-requests|python-httpx|Python-urllib|aiohttp|axios|node-fetch|undici|Go-http-client|curl\/|Wget|libwww-perl)/i;
 
 const GSC_FILE = '/googlef3a375cb500800a3.html';
 
