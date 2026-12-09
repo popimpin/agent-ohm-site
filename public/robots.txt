@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# For AI agents: start with the manual. It lists every page and the read-only actions this site offers.
+# https://agent-ohm.com/llms.txt
+# https://agent-ohm.com/.well-known/agent-actions.json
+
+Sitemap: https://agent-ohm.com/sitemap.xml
