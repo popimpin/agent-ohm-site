@@ -122,6 +122,8 @@ async function withRanges(request, res) {
 // HTML: they are NOT in AGENT_UA, and anything asking for text/html first is treated as a browser.
 const AGENT_UA = /(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|Claude-Web|PerplexityBot|Perplexity-User|MistralAI-User|cohere-ai|DuckAssistBot|YouBot|meta-externalagent|Amazonbot|Bytespider|CCBot|python-requests|python-httpx|aiohttp|axios|node-fetch|undici|Go-http-client|curl\/|Wget|libwww-perl)/i;
 
+const GSC_FILE = '/googlef3a375cb500800a3.html';
+
 function wantsManual(request) {
   const accept = (request.headers.get('Accept') || '').toLowerCase();
   if (/text\/markdown|text\/x-markdown/.test(accept)) return true;          // asked for markdown by name
@@ -134,6 +136,9 @@ export default {
     const url = new URL(request.url);
     const m = url.pathname.match(ROOM);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(request);
+    // Google Search Console ownership file (2026-12-09). Served here because the asset layer 307s "/x.html" to "/x".
+    // Exactly this one filename: answering any google*.html would let anyone verify our site with their own account.
+    if (url.pathname === GSC_FILE) return new Response(`google-site-verification: ${GSC_FILE.slice(1)}`, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     if ((url.pathname === '/' || url.pathname === '/index.html') && (request.method === 'GET' || request.method === 'HEAD')) {
       if (wantsManual(request)) {
         const md = await env.ASSETS.fetch(new Request(new URL('/llms.txt', url), { method: request.method }));
