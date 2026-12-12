@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipts — Agent-Ohm</title>
+  <meta name="description" content="What we built for real problems founders have, each with its proof: a research engine that quotes its sources, stuck issues across agent frameworks mapped to working fixes, a replayed process at 0.43 model calls, a free open-source approval layer, and a Supabase security check.">
+  <link rel="canonical" href="https://agent-ohm.com/receipts/">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kit/forest.css">
+  <link rel="alternate" type="text/markdown" href="/llms.txt">
+</head>
+<body>
+
+<header class="fn-header">
+  <div class="wrap">
+    <a class="fn-logo" href="/"><i></i>Agent-Ohm</a>
+    <button class="fn-menu" type="button" aria-expanded="false">Menu</button>
+    <nav class="fn-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/value/">What you get</a>
+      <a href="/receipts/" aria-current="page">Receipts</a>
+      <a href="/agents/">How we check</a>
+      <a href="/app/">Phone app</a>
+      <a href="/design-space/">Try it</a>
+      <a href="/engineers/">For engineers</a>
+      <a href="/personal/">For yourself</a>
+      <a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">Receipts</div>
+      <h1 class="reveal">Your problem, <em>already solved.</em></h1>
+      <p class="lead reveal">Each receipt starts with a real problem in the owner's own words, then shows what we built and the proof: tests, a recording, a measured number with its source. Nothing here is a mock-up.</p>
+      <div class="chips" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="chip" href="#scout" style="text-decoration:none">01 Research that quotes</a>
+        <a class="chip" href="#pains" style="text-decoration:none">02 Stuck issues, mapped</a>
+        <a class="chip" href="#replay" style="text-decoration:none">03 A process, replayed</a>
+        <a class="chip" href="#ohm1" style="text-decoration:none">04 Ohm1, free</a>
+        <a class="chip" href="#seal" style="text-decoration:none">05 Seal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 SCOUT -->
+  <section class="section" id="scout">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">01 · Finding who needs what you offer</div>
+          <h2 class="reveal">Leads that come <em>with their own words.</em></h2>
+          <p class="lead reveal">Ohm Scout reads job posts and public repos and matches each one to what you offer. Every match carries a word-for-word quote from the source, and a match whose quote is not exact is refused before it is saved. Swap the offer list and the same engine works for a recruiter, a consultant or a law firm.</p>
+        </div>
+        <div class="slip reveal" style="--r:.5deg;max-width:400px"><div class="hd"><b>OHM SCOUT</b><span>11 Dec 2026</span></div><div class="ln"><span>Right on fresh leads, labelled before each run</span><span>78 / 64 / 86 / 72%</span></div><div class="ln"><span>Quotes word for word, checked at write time</span><span>149/149</span></div><div class="ln"><span>Answered from a taught table, no model call</span><span>86%</span></div><div class="ln"><span>Profiles on one engine, no code change</span><span>2</span></div><div class="tot"><span>LEVEL</span><span>~75%</span></div><div class="ft">four separate batches of ~28 fresh leads each</div></div>
+      </div>
+      <div>
+        <div class="slip reveal" style="--r:-.4deg;max-width:420px"><div class="hd"><b>HOW IT LEARNS</b><span>the first run is the one that costs</span></div><div class="ln"><span>New kind of role or problem</span><span>model answers once</span></div><div class="ln"><span>A person approves the answer</span><span>becomes a row</span></div><div class="ln"><span>Row breaks no labelled case</span><span>filed</span></div><div class="ln"><span>Next time</span><span>free, same answer</span></div><div class="tot"><span>EDGES</span><span>handled once</span></div><div class="ft">nothing is added without approval</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 STUCK PAINS -->
+  <section class="section" id="pains">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">02 · What nobody has had time to fix</div>
+          <h2 class="reveal">Four problems, <em>stuck across a whole industry.</em></h2>
+          <p class="lead reveal">We read the open issues of thirteen agent frameworks and kept the ones that are old, unassigned and still being discussed. The same four came up again and again, and each is something we have already built and run.</p>
+        </div>
+      </div>
+      <div>
+        <div class="slip reveal" style="--r:.4deg;max-width:460px"><div class="hd"><b>STUCK, AND ALREADY SOLVED HERE</b><span>read-only, public issues</span></div>
+          <div class="ln"><span>Approval before a tool runs · <a href="https://github.com/microsoft/autogen/issues/5891">AutoGen #5891</a>, <a href="https://github.com/OpenHands/OpenHands/issues/18446">OpenHands #18446</a></span><span>phone approvals</span></div>
+          <div class="ln"><span>Memory shared across agents · <a href="https://github.com/microsoft/autogen/issues/7748">AutoGen #7748</a></span><span>one shared memory</span></div>
+          <div class="ln"><span>Memory poisoning, write guards · <a href="https://github.com/crewAIInc/crewAI/issues/6043">CrewAI #6043</a></span><span>untrusted-data guard</span></div>
+          <div class="ln"><span>Memory you can't trust · <a href="https://github.com/run-llama/llama_index/issues/23246">LlamaIndex #23246</a></span><span>exact-quote guard</span></div>
+          <div class="tot"><span>REPOS READ</span><span>13</span></div><div class="ft">stuck = open, unassigned, over a month old, 3+ comments</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 AXIOM-1 -->
+  <section class="section" id="replay">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">03 · Do it once, then replay it</div>
+          <h2 class="reveal">A proven process costs <em>almost nothing to repeat.</em></h2>
+          <p class="lead reveal">Axiom-1 lets an agent work out a job once, has a fixed check confirm the result, then locks the process and replays it. The model is only asked where something actually changed. Open source.</p>
+        </div>
+        <div class="slip reveal" style="--r:-.5deg;max-width:400px"><div class="hd"><b>AXIOM-1</b><span>measured 1 Oct 2026</span></div><div class="ln"><span>Worked out the first time</span><span>28.9 calls · 101 s</span></div><div class="ln"><span>Locked and replayed</span><span>0.43 calls · 6.5 s</span></div><div class="tot"><span>MODEL CALLS</span><span>−98.5%</span></div><div class="ft">source: <a href="https://github.com/popimpin/axiom1#readme">github.com/popimpin/axiom1</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 OHM1 -->
+  <section class="section" id="ohm1">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">04 · Free and open source</div>
+          <h2 class="reveal">Walk away. <em>Your agents keep going.</em></h2>
+          <p class="lead reveal">Ohm1 lets you follow and steer the coding agents on your own PC from your phone. Routine work runs; it stops and buzzes you before anything you'd regret: deleting, pushing, sending something off your PC, spending, or changing your system. Every approval card shows exactly what will run and can be used once.</p>
+        </div>
+        <div class="slip reveal" style="--r:.5deg;max-width:400px"><div class="hd"><b>OHM1</b><span>Apache-2.0</span></div><div class="ln"><span>Agents in one conversation: Claude Code, Codex, agy, local models</span><span>4 kinds</span></div><div class="ln"><span>Tests on every push, Linux + Windows</span><span>446</span></div><div class="ln"><span>Your code and keys leave your PC</span><span>never</span></div><div class="tot"><span>PRICE</span><span>free</span></div><div class="ft">source: <a href="https://github.com/popimpin/ohm1">github.com/popimpin/ohm1</a> · <a href="/engineers/">For engineers</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 SEAL -->
+  <section class="section" id="seal">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">05 · Is your Supabase sealed?</div>
+          <h2 class="reveal">Red or green, <em>with the fix.</em></h2>
+          <p class="lead reveal">Seal scans your own Supabase project with its public key and tells you what another user could read or change, and how to close it. Built live at Supabase Builder Day in Toronto on 10 December 2026, and open source.</p>
+        </div>
+        <div class="slip reveal" style="--r:-.4deg;max-width:400px"><div class="hd"><b>SEAL</b><span>open source</span></div><div class="ln"><span>Cross-user checks on our own app</span><span>41/41</span></div><div class="ln"><span>Key near-misses refused, incl. 16 URL tricks</span><span>22/22</span></div><div class="tot"><span>KEY NEEDED</span><span>public only</span></div><div class="ft">source: <a href="https://github.com/popimpin/seal">github.com/popimpin/seal</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Your turn</div>
+        <h2 class="reveal">Send us the problem <em>you haven't had time for.</em></h2>
+        <p class="lead reveal">If it is in a public repo or a job post, we can usually show you a receipt for it before the first call.</p>
+        <p class="reveal" style="margin-top:22px"><a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fn-footer big">
+  <div class="wrap">
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/receipts/">Receipts</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/engineers/">For engineers</a></li><li><a href="/engineers/#deep-dives">Posts and deep dives</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li><li><a href="/llms.txt">For AI agents: /llms.txt</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced. <a href="/#built">This site was built by agents from five prompts.</a></span></div>
+  </div>
+</footer>
+<script src="/kit/forest.js"></script>
+<script src="/kit/contact.js"></script>
+</body>
+</html>

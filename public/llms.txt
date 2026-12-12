@@ -8,6 +8,7 @@ Machine-readable action manual: [/.well-known/agent-actions.json](/.well-known/a
 
 - [Home](/) — Overview of Agent-Ohm, data boundary (no portal), receipts, site build log, and plain-chat control test.
 - [What you get](/value/) — Four jobs, four receipts with measured numbers and sources.
+- [Receipts](/receipts/) — Founder problems, each with what we built and its proof: Ohm Scout research with word-for-word quotes, stuck issues across 13 agent frameworks, Axiom-1 replay, Ohm1, Seal.
 - [How we check](/agents/) — Two-agent verification: Claude keeps the judgement and checks the work against real files and data; agy does the bulk building.
 - [Phone app](/app/) — Approvals on your phone so work keeps moving when nobody is at the desk.
 - [Try it](/design-space/) — Live client review room where edits and approvals sync across screens.
@@ -19,6 +20,7 @@ Machine-readable action manual: [/.well-known/agent-actions.json](/.well-known/a
 
 ## Key Facts (Each Linked to Its Source Page)
 
+- A locked, replayed process (Axiom-1) took 0.43 model calls and 6.5 s versus 28.9 calls and 101 s to work out the first time — [Receipts](/receipts/).
 - Billing audit demo caught $7,700 in missing billing ($24,500.00 signed vs. $16,800.00 scheduled) — [What you get](/value/).
 - Flight research run in real Chrome found C$167 nonstop in 4 steps using 9,006 tokens ($0.0039 compute) — [Home](/), [What you get](/value/).
 - Plain-chat control test (the same 5 prompts pasted verbatim with no system, no tools, no files): Kimi K3.1 Pro produced 0 pages, DeepSeek V4 Pro produced 0 pages, and GLM 5.4 produced 1 section (with two empty replies first); Agent-Ohm built 10 pages in 1h 49m from those 5 prompts (246 words) — [Home](/).
