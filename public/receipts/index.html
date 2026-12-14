@@ -115,7 +115,7 @@
         <a class="mod reveal" href="#scout"><span class="n">Ohm Scout</span><span class="v">149 / 149</span><h3>Findings you can check</h3><span class="w">quotes word for word, checked when saved. Leads and research that cite their source.</span><span class="go">See the receipt &rarr;</span></a>
         <a class="mod reveal" href="#replay"><span class="n">Axiom-1</span><span class="v">&minus;98.5%</span><h3>Pay for a job once</h3><span class="w">model calls once a process is locked and replayed. Open source.</span><span class="go">See the receipt &rarr;</span></a>
         <a class="mod reveal" href="#seal"><span class="n">Seal</span><span class="v">41 / 41</span><h3>Is your database sealed?</h3><span class="w">cross-user checks on our own Supabase app, each red or green with the fix. Open source.</span><span class="go">See the receipt &rarr;</span></a>
-        <a class="mod reveal" href="/app/"><span class="n">Biogate</span><span class="v word">Fingerprint</span><h3>Sign off from your phone</h3><span class="w">Risky steps wait for your fingerprint on the exact action. Built into the full version; its own recording is next.</span><span class="go">See it on the phone &rarr;</span></a>
+        <a class="mod reveal" href="/receipts/mastra-guards/"><span class="n">Biogate</span><span class="v">10 / 10</span><h3>Sign off from your phone</h3><span class="w">tests on Mastra's agent loop: guards deny before anyone is asked, a real tap approves, stale sessions are still refused.</span><span class="go">See the receipt &rarr;</span></a>
           </div>
         </div>
         <div class="tier" id="full">
@@ -175,6 +175,23 @@
       </div>
       <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>Secrets in, none in the record · 1:01</span></div>
         <video controls playsinline preload="none" poster="/media/agent_trace_redaction_poster.jpg"><source src="/media/agent_trace_redaction.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <!-- MASTRA GUARDS + BIOGATE -->
+  <section class="section" id="mastra-guards">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">An open issue in an agent framework</div>
+          <h2 class="reveal">Ask a person only when the call <em>is allowed.</em></h2>
+          <p class="lead reveal">Mastra issue <a href="https://github.com/mastra-ai/mastra/issues/25136">#25136</a> asks for tool guards that deny a call before anyone is asked to approve it. We built it on Mastra's public API, with no change to Mastra, and the approval goes to a real person's phone through Biogate.</p>
+          <p class="reveal" style="margin-top:18px"><a class="btn btn-primary" href="/receipts/mastra-guards/">The full receipt, with the live recording</a></p>
+        </div>
+        <div class="slip reveal" style="--r:-.6deg;max-width:400px"><div class="hd"><b>GUARDS + BIOGATE</b><span>@mastra/core 1.89.0</span></div><div class="ln"><span>Tests passing, re-run 14 Dec</span><span>10/10</span></div><div class="ln"><span>Workaround in the issue</span><span>fails 5/7</span></div><div class="ln"><span>Denied call sent for approval</span><span>never</span></div><div class="ln"><span>Approved, but session expired while deciding</span><span>refused</span></div><div class="tot"><span>APPROVALS</span><span>a real tap</span></div><div class="ft">recorded output of a live run · <a href="/receipts/mastra-guards/#edges">known edges</a></div></div>
+      </div>
+      <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>Guards before approval, re-check after · 0:56</span></div>
+        <video controls playsinline preload="none" poster="/media/mastra_25136_poster.jpg"><source src="/media/mastra_25136_guards_demo.mp4" type="video/mp4"></video></div>
     </div>
   </section>
 

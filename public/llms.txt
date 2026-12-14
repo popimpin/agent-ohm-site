@@ -8,9 +8,10 @@ Machine-readable action manual: [/.well-known/agent-actions.json](/.well-known/a
 
 - [Home](/) — Overview of Agent-Ohm, data boundary (no portal), receipts, site build log, and plain-chat control test.
 - [What you get](/value/) — Four jobs, four receipts with measured numbers and sources.
-- [Receipts](/receipts/) — Founder problems, each with what we built and its proof: Ohm Scout research with word-for-word quotes, stuck issues across 13 agent frameworks, Axiom-1 replay, Ohm1, Seal, Agent Trace, Inject Vault.
+- [Receipts](/receipts/) — Founder problems, each with what we built and its proof: Ohm Scout research with word-for-word quotes, stuck issues across 13 agent frameworks, Axiom-1 replay, Ohm1, Seal, Agent Trace, Inject Vault, Mastra tool guards + Biogate.
 - [Agent Trace](/receipts/agent-trace/) — Every sandbox and process an AI agent starts, traced on the machine to the agent that started it (TPM-signed stamps, process lineage), with secrets masked before the record is written. Two live recordings, measured numbers, known edges, license terms.
 - [Inject Vault](/receipts/inject-vault/) — Bring-your-own-key for AI agents without handing the key over: the vault makes the call, binds each key to allowed hosts and ports, refuses replays, masks the key out of every reply, hash-chained audit. Python and TypeScript adapters. Live recording, numbers, known edges.
+- [Tool guards for Mastra + Biogate](/receipts/mastra-guards/) — Mastra issue #25136 working today on the public API: guards deny a call before anyone is asked to approve, re-check after approval (stale sessions refused); the approval goes to a person's phone. 10/10 tests on @mastra/core 1.89.0; the issue's workaround fails 5 of 7. Live recording, known edges.
 - [How we check](/agents/) — Two-agent verification: Claude keeps the judgement and checks the work against real files and data; agy does the bulk building.
 - [Phone app](/app/) — Approvals on your phone so work keeps moving when nobody is at the desk.
 - [Try it](/design-space/) — Live client review room where edits and approvals sync across screens.

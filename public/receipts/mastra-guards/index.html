@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool guards for Mastra — Agent-Ohm</title>
+  <meta name="description" content="Mastra issue #25136, working today: tool guards that deny a call before anyone is asked to approve it, and re-check after approval. Built on Mastra's public API with no core change; the approval goes to a person's phone through Biogate. Live recording, 10/10 tests, known edges.">
+  <link rel="canonical" href="https://agent-ohm.com/receipts/mastra-guards/">
+  <meta property="og:title" content="Tool guards for Mastra #25136 — before approval, and again after it">
+  <meta property="og:description" content="A denied call never reaches a human; an approved call is re-checked before it runs. 10/10 tests on Mastra's agent loop; the issue's own workaround fails 5 of 7.">
+  <meta property="og:image" content="https://agent-ohm.com/media/mastra_25136_poster.jpg">
+  <meta property="og:url" content="https://agent-ohm.com/receipts/mastra-guards/">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kit/forest.css">
+  <link rel="alternate" type="text/markdown" href="/llms.txt">
+  <style>
+    .edges li { margin: 0 0 10px 0; color: var(--color-text-dim); }
+    .edges li b { color: var(--color-text); font-weight: 600; }
+    .mono { font-family: var(--font-data); font-size: .92em; }
+    .code { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px 24px; font: 13px/1.6 var(--font-data); color: var(--color-text); overflow-x: auto; white-space: pre; box-shadow: var(--shadow-1); }
+    .split > * { min-width: 0; } /* let the code block scroll inside its column instead of widening the page */
+    .code { max-width: 100%; }
+    .qa { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .qa td { padding: 12px 0; border-bottom: 1px solid var(--color-border); vertical-align: top; color: var(--color-text-dim); font-size: 15px; line-height: 1.5; }
+    .qa td:first-child { color: var(--color-text); width: 46%; padding-right: 24px; }
+  </style>
+</head>
+<body>
+
+<header class="fn-header">
+  <div class="wrap">
+    <a class="fn-logo" href="/"><i></i>Agent-Ohm</a>
+    <button class="fn-menu" type="button" aria-expanded="false">Menu</button>
+    <nav class="fn-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/value/">What you get</a>
+      <a href="/receipts/" aria-current="page">Receipts</a>
+      <a href="/agents/">How we check</a>
+      <a href="/app/">Phone app</a>
+      <a href="/design-space/">Try it</a>
+      <a href="/engineers/">For engineers</a>
+      <a href="/personal/">For yourself</a>
+      <a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">Receipt 08 · Biogate on Mastra</div>
+      <h1 class="reveal">Ask a person only when the call <em>is allowed.</em></h1>
+      <p class="lead reveal">Mastra issue <a href="https://github.com/mastra-ai/mastra/issues/25136">#25136</a> asks for tool guards that deny a call before anyone is asked to approve it. We built it on Mastra's public API, with no change to Mastra: guards run before approval and again when the tool runs, so a session that expires while someone is deciding is still refused. The approval itself goes to a real person's phone through Biogate.</p>
+      <div class="chips" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="chip" href="#watch" style="text-decoration:none">Watch it run</a>
+        <a class="chip" href="#answers" style="text-decoration:none">What it answers</a>
+        <a class="chip" href="#numbers" style="text-decoration:none">Numbers</a>
+        <a class="chip" href="#edges" style="text-decoration:none">Known edges</a>
+        <a class="chip" href="#license" style="text-decoration:none">License it</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="watch">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="section-head" style="margin-bottom:22px">
+          <div class="eyebrow reveal">Live recording</div>
+          <h2 class="reveal">Four scenarios, <em>one real tap.</em></h2>
+          <p class="lead reveal">An unverified user is denied before anyone is asked. A verified user's call goes to a real device and is approved. A session that expires while the person decides is refused even after the yes. A direct call meets the same guards.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Guards before approval, re-check after · 0:56</span></div>
+          <video controls playsinline preload="none" poster="/media/mastra_25136_poster.jpg"><source src="/media/mastra_25136_guards_demo.mp4" type="video/mp4"></video></div>
+        <p class="caption">Recorded output of a live run on @mastra/core 1.89.0, 11 Dec 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="answers">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="section-head" style="margin-bottom:22px">
+          <div class="eyebrow reveal">What it answers in the thread</div>
+          <h2 class="reveal">The open questions, <em>one by one.</em></h2>
+          <p class="lead reveal">A drop-in <span class="mono">guardedTool()</span> for <span class="mono">createTool</span>, plus an approval channel that sends the human decision to a phone fingerprint gate or a desktop card.</p>
+        </div>
+        <div class="code reveal">const redeemPoints = guardedTool({
+  id: 'redeem_points',
+  inputSchema: z.object({ points: z.number() }),
+  outputSchema: z.object({ redeemed: z.number() }),
+  requireApproval: true,
+  guards: [otpVerified, withinLimit],
+  execute: async ({ points }) =&gt; ({ redeemed: points }),
+});</div>
+      </div>
+      <table class="qa reveal">
+        <tr><td>Nobody should be asked to approve a call a guard would deny</td><td>Guards run in the per-tool <span class="mono">beforeApproval</span> hook; a denied call never pauses the run.</td></tr>
+        <tr><td>Re-check after approval? The session can change while approval is waiting</td><td>Yes, by default: the check inside <span class="mono">execute</span> catches state that changed while waiting.</td></tr>
+        <tr><td>A denial should not look like a crash</td><td>A denial is a typed result with a code, message, guard and phase, and it passes output validation.</td></tr>
+        <tr><td>A broken guard</td><td>Fails closed before approval; at execution it surfaces as a real error, never a silent allow.</td></tr>
+        <tr><td>Guards in order</td><td>Ordered; the first denial wins and stops the rest.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="numbers">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px">
+        <div class="eyebrow reveal">Measured</div>
+        <h2 class="reveal">The numbers, <em>re-run on 14 Dec.</em></h2>
+      </div>
+      <div class="grid g4" data-stagger>
+        <div class="card reveal receipt"><span class="k">Tests on a real Mastra agent loop</span><span class="v">10 / 10</span>7 guard tests and 3 for the approval channel, @mastra/core 1.89.0.</div>
+        <div class="card reveal receipt"><span class="k">The workaround from the issue</span><span class="v">fails 5 / 7</span>checking inside execute: asks before denying, misses stale state, and more.</div>
+        <div class="card reveal receipt"><span class="k">Denied call sent for approval</span><span class="v">never</span>the guard says no before anyone is asked.</div>
+        <div class="card reveal receipt"><span class="k">Approved, then the session expired</span><span class="v">refused</span>the re-check at execution caught it, after a real yes.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="edges">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:22px">
+          <div class="eyebrow reveal">Known edges</div>
+          <h2 class="reveal">What it does not do <em>yet.</em></h2>
+          <p class="lead reveal">We would rather you read these here than find them later.</p>
+        </div>
+      </div>
+      <ul class="edges reveal">
+        <li><b>Workflow steps and the MCP server are not covered by a test.</b> They go through the same wrapper, and the video's closing card says guards cover them, but only the agent loop and direct calls are tested so far.</li>
+        <li><b>The durable agent and network loops are not tested.</b></li>
+        <li><b>Guards before approval see the hook's context,</b> not the full execution context; the re-check at execution gets the full context.</li>
+        <li><b>A userland package, not a change to Mastra.</b> No pull request is open: the repo asks for maintainer triage first.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="license">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Need this in your stack?</div>
+        <h2 class="reveal">Guards and a real person, <em>in your agent framework.</em></h2>
+        <p class="lead reveal">Available to license as a clean-room build, wired directly into your infrastructure with no rip-and-replace. You ship it under your brand; we keep the core IP and stay on a lightweight license.</p>
+        <p class="lead reveal">It pairs with <a href="/receipts/inject-vault/">Inject Vault</a> and <a href="/receipts/agent-trace/">Agent Trace</a>: keys the agent never holds, a record of which agent did what, and a person who signs off on the risky step.</p>
+        <p class="reveal" style="margin-top:22px"><a class="btn btn-primary" href="mailto:info@agent-ohm.com?subject=Tool%20guards%20%2B%20Biogate">License this module</a> <a class="btn" href="/receipts/" style="margin-left:10px">All receipts</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fn-footer big">
+  <div class="wrap">
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/receipts/">Receipts</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/engineers/">For engineers</a></li><li><a href="/engineers/#deep-dives">Posts and deep dives</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li><li><a href="/llms.txt">For AI agents: /llms.txt</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced. <a href="/#built">This site was built by agents from five prompts.</a></span></div>
+  </div>
+</footer>
+<script src="/kit/forest.js"></script>
+<script src="/kit/contact.js"></script>
+</body>
+</html>
