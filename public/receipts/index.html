@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Receipts — Agent-Ohm</title>
-  <meta name="description" content="What we built for real problems founders have, each with its proof: a research engine that quotes its sources, stuck issues across agent frameworks mapped to working fixes, a replayed process at 0.43 model calls, a free open-source approval layer, and a Supabase security check.">
+  <meta name="description" content="What we built for real problems founders have, each with its proof: a research engine that quotes its sources, stuck issues across agent frameworks mapped to working fixes, a replayed process at 0.43 model calls, a free open-source approval layer, a Supabase security check, and Agent Trace: which agent started a sandbox, proved on the machine.">
   <link rel="canonical" href="https://agent-ohm.com/receipts/">
   <meta name="theme-color" content="#0F1412">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -46,6 +46,7 @@
         <a class="chip" href="#replay" style="text-decoration:none">03 A process, replayed</a>
         <a class="chip" href="#ohm1" style="text-decoration:none">04 Ohm1, free</a>
         <a class="chip" href="#seal" style="text-decoration:none">05 Seal</a>
+        <a class="chip" href="#agent-trace" style="text-decoration:none">06 Agent Trace</a>
       </div>
     </div>
   </section>
@@ -127,6 +128,23 @@
         </div>
         <div class="slip reveal" style="--r:-.4deg;max-width:400px"><div class="hd"><b>SEAL</b><span>open source</span></div><div class="ln"><span>Cross-user checks on our own app</span><span>41/41</span></div><div class="ln"><span>Key near-misses refused, incl. 16 URL tricks</span><span>22/22</span></div><div class="tot"><span>KEY NEEDED</span><span>public only</span></div><div class="ft">source: <a href="https://github.com/popimpin/seal">github.com/popimpin/seal</a></div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- 07 AGENT TRACE -->
+  <section class="section" id="agent-trace">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">06 · Which agent started that?</div>
+          <h2 class="reveal">Traced on the machine, <em>without the secrets.</em></h2>
+          <p class="lead reveal">Coding agents start containers and run shell commands where no gateway looks. Agent Trace stamps every sandbox before it runs, signed by the computer's security chip, traces every process back to the agent that started it, and masks the secrets in the command before the record is written.</p>
+          <p class="reveal" style="margin-top:18px"><a class="btn btn-primary" href="/receipts/agent-trace/">The full receipt, with two live recordings</a></p>
+        </div>
+        <div class="slip reveal" style="--r:.5deg;max-width:400px"><div class="hd"><b>AGENT TRACE</b><span>live, 14 Dec 2026</span></div><div class="ln"><span>Flagged: outside the gate, copied stamp, stripped signature</span><span>3/3</span></div><div class="ln"><span>Planted secrets in the record, whole or in pieces</span><span>0/4</span></div><div class="ln"><span>Added to a sandbox start, median</span><span>342 ms</span></div><div class="tot"><span>CHECKS PER PUSH</span><span>234</span></div><div class="ft">license it as a module · <a href="/receipts/agent-trace/#edges">known edges</a></div></div>
+      </div>
+      <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>Secrets in, none in the record · 1:01</span></div>
+        <video controls playsinline preload="none" poster="/media/agent_trace_redaction_poster.jpg"><source src="/media/agent_trace_redaction.mp4" type="video/mp4"></video></div>
     </div>
   </section>
 

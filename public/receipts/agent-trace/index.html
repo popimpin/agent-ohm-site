@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Trace — Agent-Ohm</title>
+  <meta name="description" content="Agent Trace: every container and process an AI agent starts, traced on the machine to the agent that started it, signed by the computer's security chip, with the secrets in the command masked before the record is written. Two live recordings, measured numbers, and the edges we have not closed yet.">
+  <link rel="canonical" href="https://agent-ohm.com/receipts/agent-trace/">
+  <meta property="og:title" content="Agent Trace — which agent started that, proved on the machine">
+  <meta property="og:description" content="Every sandbox and process an agent starts, traced to the agent that started it. Secrets masked before the record is written. Live recordings, real numbers, known edges.">
+  <meta property="og:image" content="https://agent-ohm.com/media/agent_trace_redaction_poster.jpg">
+  <meta property="og:url" content="https://agent-ohm.com/receipts/agent-trace/">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kit/forest.css">
+  <link rel="alternate" type="text/markdown" href="/llms.txt">
+  <style>
+    .edges li { margin: 0 0 10px 0; color: var(--color-text-dim); }
+    .edges li b { color: var(--color-text); font-weight: 600; }
+    .mono { font-family: var(--font-data); font-size: .92em; }
+  </style>
+</head>
+<body>
+
+<header class="fn-header">
+  <div class="wrap">
+    <a class="fn-logo" href="/"><i></i>Agent-Ohm</a>
+    <button class="fn-menu" type="button" aria-expanded="false">Menu</button>
+    <nav class="fn-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/value/">What you get</a>
+      <a href="/receipts/" aria-current="page">Receipts</a>
+      <a href="/agents/">How we check</a>
+      <a href="/app/">Phone app</a>
+      <a href="/design-space/">Try it</a>
+      <a href="/engineers/">For engineers</a>
+      <a href="/personal/">For yourself</a>
+      <a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">Receipt 06 · Agent Trace</div>
+      <h1 class="reveal">Which agent started that? <em>Proved, on the machine.</em></h1>
+      <p class="lead reveal">A gateway sees the tool calls that go through it. Coding agents also start containers and run shell commands on the host, where no gateway looks. Agent Trace stamps every sandbox before it runs, traces every process an agent starts back to the agent that started it, and keeps the record free of the secrets that were in the command.</p>
+      <div class="chips" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="chip" href="#watch" style="text-decoration:none">Watch it run</a>
+        <a class="chip" href="#how" style="text-decoration:none">How it works</a>
+        <a class="chip" href="#numbers" style="text-decoration:none">Numbers</a>
+        <a class="chip" href="#edges" style="text-decoration:none">Known edges</a>
+        <a class="chip" href="#license" style="text-decoration:none">License it</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="watch">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px">
+        <div class="eyebrow reveal">Two live recordings</div>
+        <h2 class="reveal">Every line on screen <em>is real output.</em></h2>
+        <p class="lead reveal">Recorded on Docker on our own machine. The secrets shown in the second video are fake, planted for the test.</p>
+      </div>
+      <div class="grid g2" data-stagger>
+        <div class="reveal">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Stamped, signed, forgeries caught · 1:06</span></div>
+            <video controls playsinline preload="none" poster="/media/agent_trace_attribution_poster.jpg"><source src="/media/agent_trace_attribution.mp4" type="video/mp4"></video></div>
+          <p class="caption">An agent starts a sandbox; the stamp names it. A sandbox started outside the gate, a copied stamp and a stripped signature are each flagged.</p>
+        </div>
+        <div class="reveal">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Secrets in, none in the record · 1:01</span></div>
+            <video controls playsinline preload="none" poster="/media/agent_trace_redaction_poster.jpg"><source src="/media/agent_trace_redaction.mp4" type="video/mp4"></video></div>
+          <p class="caption">A script skips the gate and starts a sandbox with four secrets in the command. The trace still names the agent, and the record holds none of the four.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">How it works</div>
+          <h2 class="reveal">Four checks, <em>none of them trusting the agent.</em></h2>
+          <p class="lead reveal">The agent never says who it is. Identity is measured from the running process tree, and every record can be checked by someone who does not trust us either.</p>
+        </div>
+      </div>
+      <ol class="timeline" data-stagger>
+        <li class="reveal"><span class="dot">1</span><div class="body"><span class="k">Before it runs</span><h4>The command gate stamps the sandbox</h4><p>Every shell command an agent sends is read before it runs. A container start gets labels for the agent, the session and the spawn, signed by a key held in the computer's security chip (TPM) that cannot be exported.</p></div></li>
+        <li class="reveal"><span class="dot">2</span><div class="body"><span class="k">On the machine</span><h4>A watcher follows the process tree</h4><p>Every process an agent's tree starts is recorded, including scripts that skip the gate: which agent, the full process chain, which computer, which folder. A process id the operating system reuses is never blamed on the agent that held it before.</p></div></li>
+        <li class="reveal"><span class="dot">3</span><div class="body"><span class="k">Before it is written</span><h4>Secrets are masked, then the row is chained</h4><p>Keys, tokens, passwords, emails and card numbers are replaced before a row is hashed and written. Each row chains to the one before it, and the chain head is signed.</p></div></li>
+        <li class="reveal"><span class="dot">4</span><div class="body"><span class="k">After</span><h4>Ask, verify, catch forgeries</h4><p><span class="mono">who &lt;sandbox&gt;</span> answers from the record. <span class="mono">verify</span> names the first row that was changed. A copied stamp or a stripped signature reads as forged, not as unsigned.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="numbers">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px">
+        <div class="eyebrow reveal">Measured</div>
+        <h2 class="reveal">The numbers, <em>with where they came from.</em></h2>
+      </div>
+      <div class="grid g4" data-stagger>
+        <div class="card reveal receipt"><span class="k">Stamp cost</span><span class="v">342 ms</span>median added to a sandbox start, 20 runs, signed on the real security chip.</div>
+        <div class="card reveal receipt"><span class="k">Flagged in the live take</span><span class="v">3 / 3</span>a sandbox started outside the gate, a copied stamp, a stripped signature.</div>
+        <div class="card reveal receipt"><span class="k">Planted secrets in the record</span><span class="v">0 / 4</span>searched in the raw bytes: not the whole value, not any 6-character piece.</div>
+        <div class="card reveal receipt"><span class="k">Checks on every push</span><span class="v">234</span>54 redaction and trace tests plus 180 command-gate checks, run before any change ships.</div>
+      </div>
+      <div class="split" style="margin-top:36px;align-items:start">
+        <div class="slip reveal" style="--r:-.4deg;max-width:460px"><div class="hd"><b>FOUND TESTING AGAINST OURSELVES</b><span>14 Dec 2026</span></div>
+          <div class="ln"><span>Password with punctuation kept its first half (URL form)</span><span>fixed</span></div>
+          <div class="ln"><span>Token re-split into the image field, never masked</span><span>fixed</span></div>
+          <div class="ln"><span>Reused process id blamed on the wrong agent</span><span>fixed</span></div>
+          <div class="tot"><span>EACH FIX</span><span>tested</span></div>
+          <div class="ft">each with a test that fails without the fix · the first two were caught rehearsing the video above</div></div>
+        <div class="slip reveal" style="--r:.4deg;max-width:420px"><div class="hd"><b>WORST CASE</b><span>hostile input</span></div>
+          <div class="ln"><span>40 KB of input built to slow the masking down</span><span>under 0.1 s</span></div>
+          <div class="ln"><span>Ordinary commands changed by the masking</span><span>0 of 15 in the tests</span></div>
+          <div class="tot"><span>RUNS ON</span><span>your own machine</span></div>
+          <div class="ft">nothing leaves the computer to be masked</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="edges">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:22px">
+          <div class="eyebrow reveal">Known edges</div>
+          <h2 class="reveal">What it does not do <em>yet.</em></h2>
+          <p class="lead reveal">We would rather you read these here than find them in your logs.</p>
+        </div>
+      </div>
+      <ul class="edges reveal">
+        <li><b>Six key formats are still open</b> and in the next round: the Supabase <span class="mono">apikey</span> header, a bare Stripe secret key, a bare Anthropic key, a bare npm token, <span class="mono">--api_key</span>, and a password piped into <span class="mono">sudo -S</span>.</li>
+        <li><b>Masking works by pattern, not meaning.</b> People's names are caught from a list you provide, not recognised on their own, and medical record numbers are not covered yet. For health data, that is the next piece.</li>
+        <li><b>Tested live on Windows with Docker Desktop.</b> Linux hosts are not live-tested yet.</li>
+        <li><b>It sits beside a gateway, not instead of one.</b> A gateway governs the tool calls that pass through it; this covers what happens on the host.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="license">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Need this in your stack?</div>
+        <h2 class="reveal">License it as a module, <em>ship it under your brand.</em></h2>
+        <p class="lead reveal">Available to license as a clean-room build, wired directly into your infrastructure with no rip-and-replace. You ship it under your brand; we keep the core IP and stay on a lightweight license. We do the trace on the hardware; you keep your front end and your cloud.</p>
+        <p class="lead reveal">The tests live in our private repo. On a call we run them in front of you, or on your own machine.</p>
+        <p class="reveal" style="margin-top:22px"><a class="btn btn-primary" href="mailto:info@agent-ohm.com?subject=Agent%20Trace%20license">License this module</a> <a class="btn" href="/receipts/" style="margin-left:10px">All receipts</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fn-footer big">
+  <div class="wrap">
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/receipts/">Receipts</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/engineers/">For engineers</a></li><li><a href="/engineers/#deep-dives">Posts and deep dives</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li><li><a href="/llms.txt">For AI agents: /llms.txt</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced. <a href="/#built">This site was built by agents from five prompts.</a></span></div>
+  </div>
+</footer>
+<script src="/kit/forest.js"></script>
+<script src="/kit/contact.js"></script>
+</body>
+</html>
