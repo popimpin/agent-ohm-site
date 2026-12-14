@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tool guards for Mastra — Agent-Ohm</title>
-  <meta name="description" content="Mastra issue #25136, working today: tool guards that deny a call before anyone is asked to approve it, and re-check after approval. Built on Mastra's public API with no core change; the approval goes to a person's phone through Biogate. Live recording, 10/10 tests, known edges.">
+  <meta name="description" content="Mastra issue #25136, working today: tool guards that deny a call before anyone is asked to approve it, and re-check after approval. Built on Mastra's public API with no core change; the approval goes to a person's phone through Biogate. Live recording, 14/14 tests, known edges.">
   <link rel="canonical" href="https://agent-ohm.com/receipts/mastra-guards/">
   <meta property="og:title" content="Tool guards for Mastra #25136 — before approval, and again after it">
-  <meta property="og:description" content="A denied call never reaches a human; an approved call is re-checked before it runs. 10/10 tests on Mastra's agent loop; the issue's own workaround fails 5 of 7.">
+  <meta property="og:description" content="A denied call never reaches a human; an approved call is re-checked before it runs. 14/14 tests across the agent loop, direct calls, workflow steps and the MCP server; the issue's own workaround fails 7 of 11.">
   <meta property="og:image" content="https://agent-ohm.com/media/mastra_25136_poster.jpg">
   <meta property="og:url" content="https://agent-ohm.com/receipts/mastra-guards/">
   <meta name="theme-color" content="#0F1412">
@@ -115,8 +115,8 @@
         <h2 class="reveal">The numbers, <em>re-run on 14 Dec.</em></h2>
       </div>
       <div class="grid g4" data-stagger>
-        <div class="card reveal receipt"><span class="k">Tests on a real Mastra agent loop</span><span class="v">10 / 10</span>7 guard tests and 3 for the approval channel, @mastra/core 1.89.0.</div>
-        <div class="card reveal receipt"><span class="k">The workaround from the issue</span><span class="v">fails 5 / 7</span>checking inside execute: asks before denying, misses stale state, and more.</div>
+        <div class="card reveal receipt"><span class="k">Tests on real Mastra code</span><span class="v">14 / 14</span>agent loop, direct calls, a workflow step and the MCP server, plus 3 for the approval channel. @mastra/core 1.89.0.</div>
+        <div class="card reveal receipt"><span class="k">The workaround from the issue</span><span class="v">fails 7 / 11</span>checking inside execute: asks before denying, misses stale state, reports a denial as a crash.</div>
         <div class="card reveal receipt"><span class="k">Denied call sent for approval</span><span class="v">never</span>the guard says no before anyone is asked.</div>
         <div class="card reveal receipt"><span class="k">Approved, then the session expired</span><span class="v">refused</span>the re-check at execution caught it, after a real yes.</div>
       </div>
@@ -133,7 +133,8 @@
         </div>
       </div>
       <ul class="edges reveal">
-        <li><b>Workflow steps and the MCP server are not covered by a test.</b> They go through the same wrapper, and the video's closing card says guards cover them, but only the agent loop and direct calls are tested so far.</li>
+        <li><b>MCP is tested in-process, not over a real transport.</b> The workflow step and MCP server tests pass (and fail with guards switched off), but a stdio or HTTP client has not been run against it yet.</li>
+        <li><b>A denied workflow step still finishes as a success,</b> with the denial as its result. A later step has to check for it before acting.</li>
         <li><b>The durable agent and network loops are not tested.</b></li>
         <li><b>Guards before approval see the hook's context,</b> not the full execution context; the re-check at execution gets the full context.</li>
         <li><b>A userland package, not a change to Mastra.</b> No pull request is open: the repo asks for maintainer triage first.</li>
