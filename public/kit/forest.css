@@ -416,6 +416,8 @@ a.card:hover, .card.lift:hover { transform: translateY(-3px); border-color: rgba
 .slip .hd b { display: block; font-size: 12px; letter-spacing: .18em; }
 .slip .hd span { font-size: 11px; color: #5B6A62; }
 .slip .ln { display: flex; justify-content: space-between; gap: 12px; }
+.slip a { color: var(--brand-green); text-decoration: underline; text-underline-offset: 2px; transition: color .16s var(--ease); } /* bright --color-primary on the paper slip was 1.62:1 (fails AA) */
+.slip a:hover { color: var(--brand-deep); }
 .slip .ln span:last-child { white-space: nowrap; }
 .slip .tot { border-top: 1px dashed #9AA8A0; margin-top: 10px; padding-top: 10px; display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
 .slip .tot span:last-child { font-family: var(--font-heading); font-size: 30px; letter-spacing: -.02em; color: #0F3A27; }
