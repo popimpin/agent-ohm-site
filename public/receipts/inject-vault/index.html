@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inject Vault — Agent-Ohm</title>
+  <meta name="description" content="Inject Vault: your AI agents use your API keys without ever holding them. The vault makes the call, binds each key to the hosts you allow, refuses replays, and masks the key out of every reply. Live recording, measured numbers, known edges.">
+  <link rel="canonical" href="https://agent-ohm.com/receipts/inject-vault/">
+  <meta property="og:title" content="Inject Vault — your agents use your keys, they never hold them">
+  <meta property="og:description" content="Bring your own key without handing it to the agent. Bound to the hosts you allow, replays refused, masked out of every reply. Live recording and numbers.">
+  <meta property="og:image" content="https://agent-ohm.com/media/inject_vault_poster.jpg">
+  <meta property="og:url" content="https://agent-ohm.com/receipts/inject-vault/">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kit/forest.css">
+  <link rel="alternate" type="text/markdown" href="/llms.txt">
+  <style>
+    .edges li { margin: 0 0 10px 0; color: var(--color-text-dim); }
+    .edges li b { color: var(--color-text); font-weight: 600; }
+    .mono { font-family: var(--font-data); font-size: .92em; }
+  </style>
+</head>
+<body>
+
+<header class="fn-header">
+  <div class="wrap">
+    <a class="fn-logo" href="/"><i></i>Agent-Ohm</a>
+    <button class="fn-menu" type="button" aria-expanded="false">Menu</button>
+    <nav class="fn-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/value/">What you get</a>
+      <a href="/receipts/" aria-current="page">Receipts</a>
+      <a href="/agents/">How we check</a>
+      <a href="/app/">Phone app</a>
+      <a href="/design-space/">Try it</a>
+      <a href="/engineers/">For engineers</a>
+      <a href="/personal/">For yourself</a>
+      <a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">Receipt 07 · Inject Vault</div>
+      <h1 class="reveal">Your agents use your keys. <em>They never hold them.</em></h1>
+      <p class="lead reveal">Give an agent an API key and one bad prompt can send it anywhere. With the vault, the agent names the service and the vault makes the call: the key is added on the way out, bound to the hosts you allow, and masked out of everything that comes back.</p>
+      <div class="chips" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="chip" href="#watch" style="text-decoration:none">Watch it run</a>
+        <a class="chip" href="#how" style="text-decoration:none">How it works</a>
+        <a class="chip" href="#numbers" style="text-decoration:none">Numbers</a>
+        <a class="chip" href="#edges" style="text-decoration:none">Known edges</a>
+        <a class="chip" href="#license" style="text-decoration:none">License it</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="watch">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="section-head" style="margin-bottom:22px">
+          <div class="eyebrow reveal">Live recording</div>
+          <h2 class="reveal">A real call, <em>a real attack, real output.</em></h2>
+          <p class="lead reveal">The agent calls a real service over HTTPS. The service echoes back the key it received, and the vault masks it before the agent sees the reply. Then a prompt-injected agent tries four ways to send the key somewhere else, and someone replays a captured request.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Use the key, never hold it · 1:03</span></div>
+          <video controls playsinline preload="none" poster="/media/inject_vault_poster.jpg"><source src="/media/inject_vault.mp4" type="video/mp4"></video></div>
+        <p class="caption">Recorded 14 Dec 2026 against httpbin.org. The key is a fake made for the test, in an isolated vault.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">How it works</div>
+          <h2 class="reveal">The agent asks. <em>The vault decides.</em></h2>
+          <p class="lead reveal">The key never enters the agent's context, its tools or its logs, so there is nothing for a bad prompt to read out.</p>
+        </div>
+      </div>
+      <ol class="timeline" data-stagger>
+        <li class="reveal"><span class="dot">1</span><div class="body"><span class="k">Once</span><h4>You store the key and where it may go</h4><p>Encrypted at rest (AES-256-GCM). Each key carries the hosts and ports it may be sent to. A key with no list is sent nowhere.</p></div></li>
+        <li class="reveal"><span class="dot">2</span><div class="body"><span class="k">Every call</span><h4>The agent names the service, not the key</h4><p>One line in Python or TypeScript. The vault checks the target, adds the key, makes the call, and refreshes an expired OAuth token once if it has to.</p></div></li>
+        <li class="reveal"><span class="dot">3</span><div class="body"><span class="k">On the way back</span><h4>The key is masked out of the reply</h4><p>If the service echoes the key, or an error page leaks it, the agent gets <span class="mono">[REDACTED]</span>. Auth headers are stripped from what comes back.</p></div></li>
+        <li class="reveal"><span class="dot">4</span><div class="body"><span class="k">Always</span><h4>Wrong host, old request, all refused</h4><p>Other hosts, user@host tricks, other ports, plain http and replayed requests are refused, and every store, call and refusal goes on a hash-chained record with no values in it.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="numbers">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px">
+        <div class="eyebrow reveal">Measured</div>
+        <h2 class="reveal">The numbers, <em>with where they came from.</em></h2>
+      </div>
+      <div class="grid g4" data-stagger>
+        <div class="card reveal receipt"><span class="k">Key in what the agent got</span><span class="v">0 / 9</span>replies searched for the whole key and every 6-character piece of it, live take.</div>
+        <div class="card reveal receipt"><span class="k">Send-it-elsewhere attempts</span><span class="v">4 / 4</span>refused live: another host, user@host, another port, plain http.</div>
+        <div class="card reveal receipt"><span class="k">URL tricks refused in testing</span><span class="v">13</span>trailing dot, suffix, userinfo, #@, IP address, encoded and look-alike dots, other schemes and more.</div>
+        <div class="card reveal receipt"><span class="k">Replayed request</span><span class="v">409</span>a captured request works once; sent again it is refused.</div>
+      </div>
+      <div class="split" style="margin-top:36px;align-items:start">
+        <div class="slip reveal" style="--r:-.4deg;max-width:460px"><div class="hd"><b>FOUND BUILDING THIS RECEIPT</b><span>14 Dec 2026</span></div>
+          <div class="ln"><span>Agent adapters sent no replay token, so a hardened vault refused them</span><span>fixed</span></div>
+          <div class="ln"><span>Tests had passed only because a test mode skipped that check</span><span>now tested for real</span></div>
+          <div class="tot"><span>TESTS</span><span>9 / 9</span></div>
+          <div class="ft">each fix has a test that fails without it</div></div>
+        <div class="slip reveal" style="--r:.4deg;max-width:420px"><div class="hd"><b>DROPS INTO</b><span>one line per call</span></div>
+          <div class="ln"><span>Python: CrewAI, LangChain, your own tools</span><span class="mono">vault_request()</span></div>
+          <div class="ln"><span>TypeScript: Mastra, Node</span><span class="mono">vaultFetch()</span></div>
+          <div class="ln"><span>Bearer, API key, basic auth, cookie, OAuth2 with refresh</span><span>yes</span></div>
+          <div class="tot"><span>KEY IN THE AGENT</span><span>never</span></div>
+          <div class="ft">the vault runs on your own machine or node</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="edges">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:22px">
+          <div class="eyebrow reveal">Known edges</div>
+          <h2 class="reveal">What it does not do <em>yet.</em></h2>
+          <p class="lead reveal">We would rather you read these here than find them later.</p>
+        </div>
+      </div>
+      <ul class="edges reveal">
+        <li><b>Not yet running in our own production node.</b> The recording and tests use an isolated vault with the same code; wiring it into our live node is next.</li>
+        <li><b>Payments run in test mode only.</b> A live Stripe key is refused at the door; only Stripe test keys are accepted until per-agent spend caps and step-up approval are finished.</li>
+        <li><b>It masks the key you stored.</b> If a service returns a different secret of its own, that is not your key and the vault does not know to hide it.</li>
+        <li><b>It guards calls that go through it.</b> A key you also paste into an agent's prompt or environment is outside the vault.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="license">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Need this in your stack?</div>
+        <h2 class="reveal">Bring-your-own-key, <em>without handing it over.</em></h2>
+        <p class="lead reveal">Available to license as a clean-room build, wired directly into your infrastructure with no rip-and-replace. You ship it under your brand; we keep the core IP and stay on a lightweight license.</p>
+        <p class="lead reveal">It pairs with <a href="/receipts/agent-trace/">Agent Trace</a>: one keeps the keys out of the agent, the other records which agent did what on the machine.</p>
+        <p class="reveal" style="margin-top:22px"><a class="btn btn-primary" href="mailto:info@agent-ohm.com?subject=Inject%20Vault%20license">License this module</a> <a class="btn" href="/receipts/" style="margin-left:10px">All receipts</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fn-footer big">
+  <div class="wrap">
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/receipts/">Receipts</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/engineers/">For engineers</a></li><li><a href="/engineers/#deep-dives">Posts and deep dives</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li><li><a href="/llms.txt">For AI agents: /llms.txt</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced. <a href="/#built">This site was built by agents from five prompts.</a></span></div>
+  </div>
+</footer>
+<script src="/kit/forest.js"></script>
+<script src="/kit/contact.js"></script>
+</body>
+</html>

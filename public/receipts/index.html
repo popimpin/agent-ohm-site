@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Receipts — Agent-Ohm</title>
-  <meta name="description" content="What we built for real problems founders have, each with its proof: a research engine that quotes its sources, stuck issues across agent frameworks mapped to working fixes, a replayed process at 0.43 model calls, a free open-source approval layer, a Supabase security check, and Agent Trace: which agent started a sandbox, proved on the machine.">
+  <meta name="description" content="What we built for real problems founders have, each with its proof: a research engine that quotes its sources, stuck issues across agent frameworks mapped to working fixes, a replayed process at 0.43 model calls, a free open-source approval layer, a Supabase security check, Agent Trace: which agent started a sandbox, proved on the machine, and Inject Vault: agents use your API keys without holding them.">
   <link rel="canonical" href="https://agent-ohm.com/receipts/">
   <meta name="theme-color" content="#0F1412">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -47,6 +47,7 @@
         <a class="chip" href="#ohm1" style="text-decoration:none">04 Ohm1, free</a>
         <a class="chip" href="#seal" style="text-decoration:none">05 Seal</a>
         <a class="chip" href="#agent-trace" style="text-decoration:none">06 Agent Trace</a>
+        <a class="chip" href="#inject-vault" style="text-decoration:none">07 Inject Vault</a>
       </div>
     </div>
   </section>
@@ -145,6 +146,23 @@
       </div>
       <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>Secrets in, none in the record · 1:01</span></div>
         <video controls playsinline preload="none" poster="/media/agent_trace_redaction_poster.jpg"><source src="/media/agent_trace_redaction.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <!-- 08 INJECT VAULT -->
+  <section class="section" id="inject-vault">
+    <div class="wrap split flip">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">07 · Bring your own key, safely</div>
+          <h2 class="reveal">Your agents use your keys. <em>They never hold them.</em></h2>
+          <p class="lead reveal">The agent names the service and the vault makes the call. The key is bound to the hosts you allow, masked out of every reply, and replays are refused. One line in Python or TypeScript.</p>
+          <p class="reveal" style="margin-top:18px"><a class="btn btn-primary" href="/receipts/inject-vault/">The full receipt, with the live recording</a></p>
+        </div>
+        <div class="slip reveal" style="--r:-.5deg;max-width:400px"><div class="hd"><b>INJECT VAULT</b><span>live, 14 Dec 2026</span></div><div class="ln"><span>Key in what the agent got, whole or in pieces</span><span>0/9</span></div><div class="ln"><span>Send-it-elsewhere attempts refused</span><span>4/4</span></div><div class="ln"><span>Captured request replayed</span><span>409</span></div><div class="tot"><span>KEY IN THE AGENT</span><span>never</span></div><div class="ft">license it as a module · <a href="/receipts/inject-vault/#edges">known edges</a></div></div>
+      </div>
+      <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>Use the key, never hold it · 1:03</span></div>
+        <video controls playsinline preload="none" poster="/media/inject_vault_poster.jpg"><source src="/media/inject_vault.mp4" type="video/mp4"></video></div>
     </div>
   </section>
 
