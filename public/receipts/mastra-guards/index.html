@@ -55,12 +55,35 @@
       <h1 class="reveal">Ask a person only when the call <em>is allowed.</em></h1>
       <p class="lead reveal">Mastra issue <a href="https://github.com/mastra-ai/mastra/issues/25136">#25136</a> asks for tool guards that deny a call before anyone is asked to approve it. We built it on Mastra's public API, with no change to Mastra: guards run before approval and again when the tool runs, so a session that expires while someone is deciding is still refused. The approval itself goes to a real person's phone through Biogate.</p>
       <div class="chips" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="chip" href="#run" style="text-decoration:none">Run it yourself</a>
         <a class="chip" href="#watch" style="text-decoration:none">Watch it run</a>
         <a class="chip" href="#answers" style="text-decoration:none">What it answers</a>
         <a class="chip" href="#numbers" style="text-decoration:none">Numbers</a>
         <a class="chip" href="#edges" style="text-decoration:none">Known edges</a>
         <a class="chip" href="#license" style="text-decoration:none">License it</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="run">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="section-head" style="margin-bottom:22px">
+          <div class="eyebrow reveal">Open code for testing</div>
+          <h2 class="reveal">Don't take the video's word for it. <em>Run it.</em></h2>
+          <p class="lead reveal">The guards and 17 of the tests are on GitHub. No API keys, no network: a scripted model drives a real Mastra agent. Two controls show the tests catch something: the workaround from the issue and a tool with no guards each fail 10 of 17.</p>
+          <p class="reveal" style="margin-top:18px"><a class="btn btn-primary" href="https://github.com/popimpin/mastra-tool-guards">github.com/popimpin/mastra-tool-guards</a></p>
+          <p class="reveal" style="margin-top:14px;color:var(--color-text-dim);font-size:.92em">Free to test, change and share for noncommercial use. Building a product on it? <a href="mailto:info@agent-ohm.com?subject=Tool%20guards%20license">License it.</a></p>
+        </div>
+      </div>
+      <div class="code reveal">git clone https://github.com/popimpin/mastra-tool-guards
+cd mastra-tool-guards
+npm ci --legacy-peer-deps
+npm test                      # 17 pass
+
+# controls
+GUARD_IMPL=baseline npm test  # 10 fail
+GUARD_IMPL=none npm test      # 10 fail</div>
     </div>
   </section>
 
@@ -115,7 +138,7 @@
         <h2 class="reveal">The numbers, <em>re-run on 14 Dec.</em></h2>
       </div>
       <div class="grid g4" data-stagger>
-        <div class="card reveal receipt"><span class="k">Tests on real Mastra code</span><span class="v">20 / 20</span>agent loop, direct calls, a workflow step, and the MCP server over stdio and HTTP from a separate process, plus 3 for the approval channel. @mastra/core 1.89.0.</div>
+        <div class="card reveal receipt"><span class="k">Tests on real Mastra code</span><span class="v">20 / 20</span>agent loop, direct calls, a workflow step, and the MCP server over stdio and HTTP from a separate process, plus 3 for the approval channel. 17 are in the open code; the approval-channel tests stay with Biogate. @mastra/core 1.89.0.</div>
         <div class="card reveal receipt"><span class="k">The workaround from the issue</span><span class="v">fails 10 / 17</span>checking inside execute: asks before denying, misses stale state, reports a denial as a crash.</div>
         <div class="card reveal receipt"><span class="k">Denied call sent for approval</span><span class="v">never</span>the guard says no before anyone is asked.</div>
         <div class="card reveal receipt"><span class="k">Approved, then the session expired</span><span class="v">refused</span>the re-check at execution caught it, after a real yes.</div>
