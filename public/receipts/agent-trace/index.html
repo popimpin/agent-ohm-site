@@ -109,18 +109,19 @@
         <div class="card reveal receipt"><span class="k">Stamp cost</span><span class="v">342 ms</span>median added to a sandbox start, 20 runs, signed on the real security chip.</div>
         <div class="card reveal receipt"><span class="k">Flagged in the live take</span><span class="v">3 / 3</span>a sandbox started outside the gate, a copied stamp, a stripped signature.</div>
         <div class="card reveal receipt"><span class="k">Planted secrets in the record</span><span class="v">0 / 4</span>searched in the raw bytes: not the whole value, not any 6-character piece.</div>
-        <div class="card reveal receipt"><span class="k">Checks on every push</span><span class="v">234</span>54 redaction and trace tests plus 180 command-gate checks, run before any change ships.</div>
+        <div class="card reveal receipt"><span class="k">Checks on every push</span><span class="v">269</span>89 redaction and trace tests plus 180 command-gate checks, run before any change ships.</div>
       </div>
       <div class="split" style="margin-top:36px;align-items:start">
         <div class="slip reveal" style="--r:-.4deg;max-width:460px"><div class="hd"><b>FOUND TESTING AGAINST OURSELVES</b><span>14 Dec 2026</span></div>
           <div class="ln"><span>Password with punctuation kept its first half (URL form)</span><span>fixed</span></div>
           <div class="ln"><span>Token re-split into the image field, never masked</span><span>fixed</span></div>
           <div class="ln"><span>Reused process id blamed on the wrong agent</span><span>fixed</span></div>
+          <div class="ln"><span>A fix for over-masking let hex keys through</span><span>fixed</span></div>
           <div class="tot"><span>EACH FIX</span><span>tested</span></div>
-          <div class="ft">each with a test that fails without the fix · the first two were caught rehearsing the video above</div></div>
+          <div class="ft">each with a test that fails without the fix · the first two were caught rehearsing the video above, the last in review before it shipped</div></div>
         <div class="slip reveal" style="--r:.4deg;max-width:420px"><div class="hd"><b>WORST CASE</b><span>hostile input</span></div>
           <div class="ln"><span>40 KB of input built to slow the masking down</span><span>under 0.1 s</span></div>
-          <div class="ln"><span>Ordinary commands changed by the masking</span><span>0 of 15 in the tests</span></div>
+          <div class="ln"><span>Ordinary commands changed by the masking</span><span>0 of 27 in the tests</span></div>
           <div class="tot"><span>RUNS ON</span><span>your own machine</span></div>
           <div class="ft">nothing leaves the computer to be masked</div></div>
       </div>
@@ -137,7 +138,8 @@
         </div>
       </div>
       <ul class="edges reveal">
-        <li><b>Six key formats are still open</b> and in the next round: the Supabase <span class="mono">apikey</span> header, a bare Stripe secret key, a bare Anthropic key, a bare npm token, <span class="mono">--api_key</span>, and a password piped into <span class="mono">sudo -S</span>.</li>
+        <li><b>Unlabelled keys are caught by their shape.</b> Known formats are matched by name, and keys from services we have never seen are caught as a long run mixing upper case, lower case and at least four digits. A random key that is all lower case, or has fewer than four digits, with no label in front of it (like <span class="mono">key=</span> or <span class="mono">Authorization:</span>), can still get through.</li>
+        <li><b>Long hashes can be masked by mistake.</b> A full git hash outside a git command, or checksum output, is masked like a key. We chose a false mask over a leak.</li>
         <li><b>Masking works by pattern, not meaning.</b> People's names are caught from a list you provide, not recognised on their own, and medical record numbers are not covered yet. For health data, that is the next piece.</li>
         <li><b>Tested live on Windows with Docker Desktop.</b> Linux hosts are not live-tested yet.</li>
         <li><b>It sits beside a gateway, not instead of one.</b> A gateway governs the tool calls that pass through it; this covers what happens on the host.</li>
