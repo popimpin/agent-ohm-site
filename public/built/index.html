@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How this site was built | Agent-Ohm</title>
+  <meta name="description" content="Five short prompts, one person, ten pages: how the Agent-Ohm site was built, and what three chat models made of the same five prompts.">
+  <link rel="canonical" href="https://agent-ohm.com/built/">
+  <meta property="og:url" content="https://agent-ohm.com/built/">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kit/forest.css">
+  <link rel="stylesheet" href="/kit/lock.css">
+  <link rel="alternate" type="text/markdown" href="/llms.txt">
+</head>
+<body>
+
+<header class="fn-header">
+  <div class="wrap">
+    <a class="fn-logo" href="/"><i></i>Agent-Ohm</a>
+    <button class="fn-menu" type="button" aria-expanded="false">Menu</button>
+    <nav class="fn-nav" aria-label="Site">
+      <a href="/" >Home</a>
+      <a href="/value/">What you get</a>
+      <a href="/receipts/">Receipts</a>
+      <a href="/agents/">How we check</a>
+      <a href="/app/">Phone app</a>
+      <a href="/design-space/">Try it</a>
+      <a href="/engineers/">For engineers</a>
+      <a href="/personal/">For yourself</a>
+      <a class="btn btn-primary" href="mailto:info@agent-ohm.com">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- THIS SITE IS THE PROOF -->
+  <section class="section" id="built" >
+    <div class="wrap proof-grid">
+      <div class="stick-col">
+        <div class="section-head" style="margin-bottom:28px">
+          <div class="eyebrow reveal">This site is the proof</div>
+          <h2 class="reveal">One person. Five short prompts. <em>This whole site.</em></h2>
+          <p class="lead reveal">Read the prompts. Then look at the site. 246 words, five short messages, zero prompt engineering. The pages, the contrast checks and the live review room didn't come from clever phrasing. They came from the system behind them: <strong>one agent built, a second agent checked, and hard gates, plus one sharp-eyed person, caught what broke before it shipped.</strong></p>
+          <p class="lead reveal" style="margin-top:12px;font-size:17px">Ohm's velocity will change your idea of how much one person can ship, and how fast.</p>
+        </div>
+        <div class="velocity" data-stagger>
+          <div class="card reveal"><span class="num">TIME</span><span class="big">1h 49m</span><p>from the go to the last commit</p></div>
+          <div class="card reveal"><span class="num">PROMPTS</span><span class="big">5</span><p>246 words in total, plus one design choice</p></div>
+          <div class="card reveal"><span class="num">BUILT</span><span class="big">10</span><p>pages, a live review room and the server changes behind it</p></div>
+          <div class="card reveal"><span class="num">PEOPLE</span><span class="big">1</span><p>directing. Two agents building and checking each other.</p></div>
+        </div>
+        <p class="caption" style="text-align:left">Measured from the session log and the git history. Times are EST, 3 Dec 2026.</p>
+      </div>
+      <ol class="prompt-log" data-stagger>
+        <li class="reveal"><div class="said"><div class="ts"><b>16:09</b><span>THE GO</span></div><p>"keep our green and the darker feel use colour theory or a design skill we have a ton of them … do it and yes, that in its self can be a potent demo"</p></div>
+          <div class="made"><b>WHAT CAME BACK</b>Four colour-checked directions to pick from, then a shared design kit and the new home page.</div></li>
+        <li class="reveal"><div class="said"><div class="ts"><b>16:37</b><span>A SCREENSHOT AND ONE LINE</span></div><p>"some text closely matches the pill bkg and cant be read"</p></div>
+          <div class="made"><b>WHAT CAME BACK</b>The contact form re-coloured for both themes, every control measured at 4.8:1 or better.</div></li>
+        <li class="reveal"><div class="said"><div class="ts"><b>16:58</b><span>A REVIEW</span></div><p>"from the it moves into your stack and below looks generic and very much like ai built it"</p></div>
+          <div class="made"><b>WHAT CAME BACK</b>The lower half redrawn: three live method scenes, a drawn data boundary, real receipt slips.</div></li>
+        <li class="reveal"><div class="said"><div class="ts"><b>17:23</b><span>A DIRECTION</span></div><p>"posts and for your engineers should be one page for the devs, and focus on things weve shipped, and pipelines that we can build, ml insights we can offer"</p></div>
+          <div class="made"><b>WHAT CAME BACK</b>The For engineers page: shipped work, five pipelines with their gates, findings quoted from our published methods.</div></li>
+        <li class="reveal"><div class="said"><div class="ts"><b>17:31</b><span>AN IDEA</span></div><p>"the try it section is another oppotunity to showoff by using engines in a live manner"</p></div>
+          <div class="made"><b>WHAT CAME BACK</b>A live client review room, tested with two devices and hostile input, ready for your client to try.</div></li>
+        <li class="reveal"><div class="made" style="justify-self:start;border-radius:16px 16px 16px 4px"><b>CLAUDE, BEFORE PUBLISHING</b>These prompts are quoted word for word, typos included. Keep them verbatim, or tidy them?</div>
+          <div class="said" style="justify-self:end;border-radius:16px 16px 4px 16px;border-color:rgba(111,207,151,.45)"><div class="ts"><b>18:20</b><span>THE REPLY</span></div><p>"who cares it shows thats how confident in my system i am, im dyslexic, and have a d d, the fact it didnt phase the build lol its a badge ill happily ware"</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- THE SAME WORDS, NO SYSTEM: the control test -->
+  <section class="section" id="control-test" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">The same words, no system</div>
+        <h2 class="reveal">We pasted the five prompts into three top chat models. <em>Here's what came back.</em></h2>
+        <p class="lead reveal">Word for word, in order, as a plain conversation: no instructions, no tools, no files, no Agent-Ohm. We capped the test at $5. Most people would call that absurd for a website request. All three models together came in under $0.90, even priced pessimistically.</p>
+      </div>
+      <div class="grid g3" data-stagger>
+        <div class="card reveal receipt"><span class="k">Kimi K3.1 Pro</span><span class="v">0 pages</span>Five complete replies of plans and agreement: "Understood—I’ll proceed on that basis." No code to open, nothing to check.<span class="src">5 turns, every reply finished normally</span></div>
+        <div class="card reveal receipt"><span class="k">DeepSeek V4 Pro</span><span class="v">0 pages</span>Five complete replies describing the changes it would make: "Love this idea…" Nothing built.<span class="src">5 turns, every reply finished normally</span></div>
+        <div class="card reveal receipt"><span class="k">GLM 5.4</span><span class="v">1 section</span>Two empty replies first, then one single-file demo section. Its live demo swaps in pre-written changes, and its numbers are invented ("~3 emails · 1 day").<span class="src">5 turns, the first two hit the length limit with no visible output</span></div>
+      </div>
+      <div class="split" style="margin-top:40px;align-items:center">
+        <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>GLM 5.4's only page, rendered as it came back</span></div>
+          <img style="object-position:top" src="/media/site/plainchat_glm.jpg" alt="The single demo section GLM 5.4 produced from the same five prompts: a coffee brand mock with a list of client requests and counters." loading="lazy"></div>
+        <div>
+          <ul class="promises" data-stagger>
+            <li class="reveal"><span class="mark">1</span><div><b>One file, not a site.</b><span>No other pages, no navigation to fix, nothing merged. Ours: 10 pages from the same words.</span></div></li>
+            <li class="reveal"><span class="mark">2</span><div><b>Simulated, not live.</b><span>Its "live" demo replays canned edits on one screen. Ours syncs two real devices, tested with hostile input.</span></div></li>
+            <li class="reveal"><span class="mark">3</span><div><b>Numbers with no source.</b><span>Email counts and days saved, made up. Every number on this site points to where it came from.</span></div></li>
+          </ul>
+          <p class="caption" style="text-align:left;margin-top:18px">The two screenshots in the original prompts couldn't be attached; their tags were sent as text. <a href="/receipts/plain-chat-2026-12-03.json">Read all three conversations, word for word &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fn-footer big">
+  <div class="wrap">
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">Lock down the hardware, you lock down the agent. Any agent.</p></div>
+    <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/receipts/">Receipts</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
+    <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/engineers/">For engineers</a></li><li><a href="/engineers/#deep-dives">Posts and deep dives</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li><li><a href="/llms.txt">For AI agents: /llms.txt</a></li></ul></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced. <a href="/built/">This site was built by agents from five prompts.</a></span></div>
+  </div>
+</footer>
+
+<script src="/kit/forest.js"></script>
+<script src="/kit/contact.js"></script>
+</body>
+</html>

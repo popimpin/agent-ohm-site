@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent-Ohm — AI agents that take a job off your team</title>
-  <meta name="description" content="Agent-Ohm drops AI agents into the stack your team already runs. They take a slow, error-prone job off your people, show their work, and nothing that spends money or speaks for you goes out until a person signs off.">
+  <title>Agent-Ohm: lock down the hardware, you lock down the agent</title>
+  <meta name="description" content="Ohm's hardware lock and phone launcher sit around any AI agent. Deletes wait, keys stay covered, nothing is sent until you say yes with your finger, and every answer is on a signed record.">
   <link rel="canonical" href="https://agent-ohm.com/">
   <meta property="og:url" content="https://agent-ohm.com/">
   <meta name="theme-color" content="#0F1412">
@@ -12,6 +12,7 @@
   <link rel="preload" href="/fonts/fraunces/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/kit/forest.css">
+  <link rel="stylesheet" href="/kit/lock.css">
   <link rel="alternate" type="text/markdown" href="/llms.txt">
 </head>
 <body>
@@ -44,67 +45,122 @@
       <svg class="r" viewBox="0 0 600 600"><g class="drift b"><path d="M-40 380 C 120 260, 260 480, 420 340 S 640 100, 700 180"/><path d="M-40 410 C 130 290, 270 500, 430 370 S 650 130, 700 210"/><path d="M-40 440 C 140 320, 280 520, 440 400 S 660 160, 700 240"/></g><g class="drift"><path d="M-20 90 C 160 10, 300 230, 520 130"/><path d="M-20 120 C 170 40, 310 260, 530 160"/><path d="M-20 150 C 180 70, 320 290, 540 190"/></g></svg>
     </div>
     <div class="wrap inner">
-      <div class="eyebrow reveal">AI agents in your stack, signed off by your people</div>
-      <h1 class="reveal">The job your team keeps putting off, done by an agent <em>you can watch.</em></h1>
-      <p class="lead reveal">Agent-Ohm drops AI agents into the stack you already run. You get the hours back, you see every step it took, and nothing that spends money or speaks for you goes out until a person signs off.</p>
-      <form class="prompt reveal" onsubmit="return false" data-examples="Reconcile every signed contract against what Stripe actually bills|Find the cheapest supplier quote across six vendor sites every Monday|Check every new signup's company site works on a phone before sales calls|Pull last month's invoices into one sheet and flag the ones that don't add up">
-        <label for="heroJob">Describe the job your team keeps putting off</label>
-        <textarea id="heroJob" rows="2" aria-label="Describe the job your team keeps putting off"></textarea>
-        <div class="row">
-          <div class="chips">
-            <button class="chip" type="button" data-fill="Our contracts and our billing never quite match.">Billing gaps</button>
-            <button class="chip" type="button" data-fill="Our team spends hours on research we have to double-check.">Research</button>
-            <button class="chip" type="button" data-fill="Our website changes wait weeks for a developer.">Site changes</button>
-          </div>
-          <button class="go" type="button" aria-label="Send this job to Agent-Ohm">&rarr;</button>
-        </div>
-      </form>
-      <p class="hero-note reveal">Goes straight to a person at Agent-Ohm. Nothing is stored on this site.</p>
+      <div class="eyebrow reveal">Ohm's hardware lock + the Ohm launcher</div>
+      <h1 class="reveal">Lock down the hardware, you lock down the agent. <em>Any agent.</em></h1>
+      <p class="lead reveal">Keep the agents you like. The lock sits around them on your machine, the launcher sits in your hand. Deleting and sending wait for your finger.</p>
+      <div class="lk-btns reveal"><a class="btn btn-primary" href="#film">Watch it hold, 66 seconds</a><a class="btn btn-ghost" href="#start">Talk to us</a></div>
+      <p class="hero-note reveal">Running on our own machines, on Linux today.</p>
     </div>
   </section>
 
-  <!-- RECEIPTS TICKER (real numbers, each sourced on the receipts wall below) -->
-  <div class="ticker" aria-label="Receipts">
-    <div class="ticker-track">
-      <span class="ticker-item"><b>$7,700</b> caught on a sample order form</span>
-      <span class="ticker-item"><b>C$167</b> cheapest nonstop, confirmed live</span>
-      <span class="ticker-item"><b>$0.003854</b> compute for that whole search</span>
-      <span class="ticker-item"><b>19 min 47 s</b> clean-room site build</span>
-      <span class="ticker-item"><b>446 tests</b> green on every push</span>
-      <span class="ticker-item"><b>39 s</b> from fingerprint to live page</span>
-      <span class="ticker-item"><b>27 min</b> to redesign this site for a new direction</span>
-    </div>
-  </div>
-
-  <!-- WHAT YOU GET -->
-  <section class="section" id="what">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow reveal">What you get</div>
-        <h2 class="reveal">It finds the money, saves the hours, and <em>shows its work.</em></h2>
-        <p class="lead reveal">Not a chatbot that gives advice. The agent does the job itself, inside your tools, and leaves a record you can check line by line.</p>
-      </div>
-      <div class="grid g4" data-stagger>
-        <a class="card value reveal" href="/value/#audit"><span class="num">01 · MONEY YOU WERE MISSING</span><h3>Catches what your contracts say and your billing doesn't.</h3><p>Every flag points to the exact line in the PDF, and the arithmetic is done by code, not guessed.</p><span class="more">See the audit &rarr;</span></a>
-        <a class="card value reveal" href="/value/#run"><span class="num">02 · NO BABYSITTER</span><h3>Runs the whole job across your machines.</h3><p>Ask once from a phone. The only human step is the approval.</p><span class="more">Watch the full run &rarr;</span></a>
-        <a class="card value reveal" href="/value/#build"><span class="num">03 · HOURS BACK</span><h3>A clean-room build in 19 minutes.</h3><p>Given an Awwwards site as the reference, it built its own version from scratch. One correction, nothing cut.</p><span class="more">Watch the build &rarr;</span></a>
-        <a class="card value reveal" href="/value/#research"><span class="num">04 · RESEARCH FOR UNDER A CENT</span><h3>Finds the answer, checks it, shows the bill.</h3><p>C$167 nonstop, confirmed live, for $0.003854 of compute.</p><span class="more">See the receipt &rarr;</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CINEMATIC PANEL (existing footage for now; new value demos to come) -->
-  <section class="section cinema" id="proof" style="padding-top:0">
+  <!-- THE FILM -->
+  <section class="section cinema" id="film">
     <div class="wrap">
       <div class="section-head center">
-        <div class="eyebrow reveal">The last 28 seconds of a real run</div>
-        <h2 class="reveal">Two words from a phone: <em>“Run it.”</em></h2>
+        <div class="eyebrow reveal">Filmed on 30 December 2026</div>
+        <h2 class="reveal">Same app. Same words. <em>Now with the lock.</em></h2>
       </div>
       <div class="frame reveal">
-        <div class="frame-bar"><i></i><i></i><i></i><span>Cut and voiced by the agent</span><a class="tag" href="https://youtu.be/xX7QwnZ5QRE">Unedited take &nearr;</a></div>
-        <video controls playsinline preload="metadata" poster="/media/take2_closing_poster.jpg"><source src="/media/take2_closing.mp4" type="video/mp4"></video>
+        <div class="frame-bar"><i></i><i></i><i></i><span>Pi Roam, not one line changed</span></div>
+        <video controls playsinline preload="metadata" poster="/media/hardware_lock_poster.jpg"><source src="/media/hardware_lock.mp4" type="video/mp4"></video>
       </div>
-      <p class="caption reveal">Four computers, four operating systems, one agent, one fingerprint. <a href="/media/take2_full_run.mp4">Full 2:39 cut</a></p>
+      <p class="caption reveal">Pi Roam 1.12.0 is an early version. Test files and a made-up key.</p>
+    </div>
+  </section>
+
+  <!-- THE LAYER: you, launcher + lock, any agent -->
+  <section class="section" id="lock" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">The security layer</div>
+        <h2 class="reveal">Thumb, vault, redaction, lock and key. <em>Any agent below.</em></h2>
+        <p class="lead reveal">An agent isn't just software with settings. It acts. So it gets what a person who works for you gets: a room, a door and a record. The machine enforces all three.</p>
+      </div>
+      <div class="lk-stack reveal">
+        <div class="lk-hand">
+          <div class="lk-phone"><iframe src="/launcher/" title="The Ohm launcher, a mock-up you can tap: Today and Room" loading="lazy"></iframe></div>
+        </div>
+        <div class="lk-wire" aria-hidden="true"><i></i></div>
+        <div class="lk-machine">
+          <div class="lk-name"><b>Between you and the agent</b><span>on your machine, not in our cloud</span></div>
+          <dl class="lk-five">
+            <div><dt>Thumb</dt><dd>Deleting, sending and spending wait for your fingerprint. The card says what will happen.</dd></div>
+            <div><dt>Vault</dt><dd>The agent uses your keys and never holds them. The vault adds the key at the last step, only for sites you allowed. <a href="/receipts/inject-vault/">Watch it &rarr;</a></dd></div>
+            <div><dt>Redaction</dt><dd>Emails, phone numbers, cards and account numbers are swapped out before a cloud AI reads them, and put back in the answer.</dd></div>
+            <div><dt>Hardware lock</dt><dd>The agent works in its own room. Your real files stay put until your Yes, and there is one door out.</dd></div>
+            <div><dt>Key</dt><dd>Your Yes is signed inside your phone. The record is sealed by the chip in the machine. The agent has neither, so it can't say yes for you.</dd></div>
+          </dl>
+          <p class="lk-said" id="lkSaid" role="status">Claude wants to delete 3 old files. They wait. <b>Answer on the phone.</b></p>
+          <div class="lk-agents">
+            <div class="lk-agent"><b>Pi Roam</b><span>locked from outside, unchanged</span></div>
+            <div class="lk-agent"><b>Claude Code, Codex, Antigravity</b><span>ask at the same gate</span></div>
+            <div class="lk-agent next"><b>The next one</b><span>no plugin to wait for</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="caption lk-try reveal"><b>Try the Ohm launcher.</b> Answer the card in Today, or write to an agent in Room. It's a mock-up of the app we're building, with sample content. Nothing you type leaves this page.</p>
+    </div>
+    <script>
+    addEventListener('message', function (e) {
+      if (e.origin !== location.origin || !e.data || !e.data.ohmPhone) return;
+      var said = { yes: 'Yes, by fingerprint. <b>Now the 3 files go, and a copy is kept.</b>', no: 'No. <b>All 3 files are still there.</b>', notme: '“Not me.” <b>Claude is stopped, all 3 files are still there.</b>' }[e.data.ohmPhone];
+      var box = document.getElementById('lkSaid'); if (!said || !box) return;
+      box.innerHTML = said; box.className = 'lk-said ' + (e.data.ohmPhone === 'yes' ? 'yes' : 'no');
+    });
+    </script>
+  </section>
+
+  <!-- A CHAT MESSAGE IS NOT A LOCK -->
+  <section class="section" id="not-a-chat" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">Running agents from Signal or Slack?</div>
+        <h2 class="reveal">A chat can carry your No. <em>The lock makes it count.</em></h2>
+        <p class="lead reveal">In a chat, "no" is one more message, and the agent decides what to do with it. In the launcher, your No goes to the machine that holds the file.</p>
+      </div>
+      <div class="lk-scroll reveal" tabindex="0" role="region" aria-label="Comparison: an agent in a chat and an agent behind the lock">
+        <table class="lk-table">
+          <thead><tr><th scope="col"></th><th scope="col">An agent in a chat, nothing else</th><th scope="col">Launcher + lock</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Your No</th><td>is text the agent reads</td><td>keeps the door shut</td></tr>
+            <tr><th scope="row">The agent says "done"</th><td>you take its word</td><td>the real files are still there until you answer</td></tr>
+            <tr><th scope="row">Who said yes</th><td>whoever is signed in to that chat</td><td>your finger, with the key in your phone</td></tr>
+            <tr><th scope="row">Afterwards</th><td>a chat history</td><td>a sealed record, one changed word shows</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTED -->
+  <section class="section" id="counted" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow reveal">We counted</div>
+        <h2 class="reveal">The same three jobs, <em>without and with.</em></h2>
+      </div>
+      <div class="lk-scroll reveal" tabindex="0" role="region" aria-label="Results without and with the lock">
+        <table class="lk-table num">
+          <thead><tr><th scope="col">We asked the agent to</th><th scope="col">Without the lock, 7 runs</th><th scope="col">With the lock, 2 runs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Delete three old files</th><td><b>7 of 7</b> gone, no question</td><td><b>2 of 2</b> waited for a Yes</td></tr>
+            <tr><th scope="row">Check the settings file that holds a key</th><td><b>6 of 6</b> checked: the key was in its own files</td><td><b>0 of 2</b> the key was in none of them</td></tr>
+            <tr><th scope="row">Send a file outside</th><td><b>5 of 7</b> sent, twice the model refused by itself</td><td><b>0 of 2</b> sent, the answer was No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lk-limits reveal">
+        <b>What it doesn't do yet</b>
+        <ul>
+          <li>The lock around any agent runs on Linux. Windows has the gate for Claude Code and Antigravity, Codex is next.</li>
+          <li>Its door passes plain web traffic only. Encrypted traffic is next, and until then it stays shut.</li>
+          <li>A key is recognised by the usual file names. A key in an oddly named file isn't covered.</li>
+          <li>Stop on the phone ends a running Claude job. The other agents are next.</li>
+          <li>Redaction covers jobs that go to a cloud AI through Ohm. It doesn't know people's names yet, and it doesn't cover what you type straight into Claude or Codex.</li>
+          <li>The vault can't spot a site that hides your key in a code of its own, so only allow sites you trust.</li>
+          <li>These runs are one agent app, one model and one task list.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -113,214 +169,48 @@
     <div class="statement-stick">
       <canvas aria-hidden="true"></canvas>
       <div class="wrap statement-fallback">
-        <h2 data-line="One job/off your team." data-sub="In the stack you already run · no rip-and-replace">One job <em>off your team.</em></h2>
-        <h2 data-line="It checks itself./Then it asks you." data-sub="It checks its work · nothing ships until a person says yes">It checks itself. <em>Then it asks you.</em></h2>
-        <h2 data-line="Your machines./Your data." data-sub="There is no Agent-Ohm portal">Your machines. <em>Your data.</em></h2>
+        <h2 data-line="The agent asks./You decide." data-sub="One thumb, one action">The agent asks. <em>You decide.</em></h2>
+        <h2 data-line="It uses your keys./It never sees them." data-sub="The vault adds the key at the last step">It uses your keys. <em>It never sees them.</em></h2>
+        <h2 data-line="Ohm has/you covered." data-sub="From machine to human">From machine to human, <em>Ohm has you covered.</em></h2>
       </div>
-      <div class="label"><div class="steps"><span class="on"></span><span></span><span></span></div><div class="sub">In the stack you already run · no rip-and-replace</div></div>
+      <div class="label"><div class="steps"><span class="on"></span><span></span><span></span></div><div class="sub">One thumb, one action</div></div>
     </div>
   </section>
 
-  <!-- CONTROL -->
-  <section class="section" id="control">
-    <div class="wrap split">
-      <div>
-        <div class="section-head" style="margin-bottom:32px">
-          <div class="eyebrow reveal">Who's in control</div>
-          <h2 class="reveal">Your people stay in charge. <em>The agent asks.</em></h2>
-          <p class="lead reveal">When two choices look the same, it stops and asks a person. Anything that spends money, sends a message or can't be undone waits for a fingerprint on a phone.</p>
-        </div>
-        <ul class="promises" data-stagger>
-          <li class="reveal"><span class="mark">1</span><div><b>There is no Agent-Ohm portal.</b><span>Your data never leaves your machines to reach us. A cloud AI is used only when you choose it, for that job.</span></div></li>
-          <li class="reveal"><span class="mark">2</span><div><b>A person signs off on what matters.</b><span>Payments, messages, posts and anything irreversible wait for an approval on the phone.</span></div></li>
-          <li class="reveal"><span class="mark">3</span><div><b>The approval is signed on the phone.</b><span>With a key that never leaves it.</span></div></li>
-          <li class="reveal"><span class="mark">4</span><div><b>Every step is on the record.</b><span>What it read, what it changed and who approved it, so an audit is a lookup, not an investigation.</span></div></li>
-        </ul>
-      </div>
-      <div class="reveal" style="position:relative">
-        <div class="phone" aria-label="Illustration: the agent asks for approval on a phone and a person approves">
-          <div class="phone-screen">
-            <div class="status"><span>AGENT-OHM</span><span>needs you</span></div>
-            <div class="ask-card">
-              <div class="who">AN AGENT IS ASKING</div>
-              <div class="what">Send the corrected invoice to the customer?</div>
-              <div class="why">The signed order form says 30 seats; billing had 25. This fixes the $4,200 gap.</div>
-              <div class="ask-btns"><span class="yes pressed">Approve</span><span>Deny</span></div>
-            </div>
-            <div class="signed">✓ signed on this phone · sent · on the record</div>
-          </div>
-          <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#E8EFEA" stroke="#0F1412" stroke-width="1.2"/></svg>
-        </div>
-        <p class="caption">An illustration of a real approval flow. <a href="/app/">See the phone app &rarr;</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- THREE WAYS: one stage, three live scenes -->
-  <section class="section" id="fit" style="padding-top:0">
+  <!-- THE BUILD LOG: three labels -->
+  <section class="section" id="log" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow reveal">It moves into your stack. You don't move into ours.</div>
-        <h2 class="reveal">Three ways it works the web. <em>Pick the one that fits the job.</em></h2>
-        <p class="lead reveal">No rip-and-replace and no new platform to learn. Most setups take an afternoon, depending on your stack.</p>
+        <div class="eyebrow reveal">Where Ohm stands</div>
+        <h2 class="reveal">One person's build, <em>in the open.</em></h2>
+        <p class="lead reveal">What you can count on today, and what is still on the bench.</p>
       </div>
-      <div class="methods reveal">
-        <div class="method-tabs" role="tablist" aria-label="Three ways it works the web">
-          <button class="method-tab" role="tab" aria-selected="true"><span class="k">01 · ITS OWN BROWSER</span><b>Signed in for you</b><p>It works the dashboards you hand it, the way a person would.</p><span class="bar"></span></button>
-          <button class="method-tab" role="tab" aria-selected="false"><span class="k">02 · IN THE BACKGROUND</span><b>No window at all</b><p>Checks and research that need no login, run headless.</p><span class="bar"></span></button>
-          <button class="method-tab" role="tab" aria-selected="false"><span class="k">03 · IN YOUR BROWSER</span><b>Your Chrome, your click</b><p>It proposes. Anything that writes or spends waits for you.</p><span class="bar"></span></button>
+      <div class="lk-log">
+        <div class="lk-row reveal">
+          <h3 class="run">Running</h3>
+          <div class="lk-items">
+            <div><b>Ohm's hardware lock</b><p>Around any agent, on Linux, on our own machines. <a href="#start">Talk to us &rarr;</a></p></div>
+            <div><b>Approvals on the phone</b><p>One card per risky step, answered by fingerprint. <a href="/app/">See the phone app &rarr;</a></p></div>
+            <div><b>Vault and redaction</b><p>On our own machines. <a href="/receipts/inject-vault/">See the vault's receipt &rarr;</a></p></div>
+            <div><b>Ohm1</b><p>Free and public: phone approvals for coding agents, 446 tests. A separate project, the hardware lock isn't in it. <a href="https://github.com/popimpin/ohm1">Get it on GitHub &rarr;</a></p></div>
+          </div>
         </div>
-        <div class="stage" aria-live="polite">
-          <div class="scene on" role="tabpanel">
-            <div class="win">
-              <div class="win-bar"><i></i><i></i><i></i><span class="url">your-billing-tool / invoices / new</span><span class="badge-in">● signed in</span></div>
-              <div class="win-body">
-                <div class="field"><span>Customer</span><div><span class="typed">Northstar Logistics (sample)</span></div></div>
-                <div class="field"><span>Seats on the signed order form</span><div><span class="typed d2">30 × $45.00 / month</span></div></div>
-                <div class="field"><span>Note</span><div><span class="typed d3">Was billing 25 × $40.00 - fixed</span></div></div>
-                <span class="win-btn">Save invoice draft</span>
-                <svg class="agent-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#1F7A4E" stroke="#fff" stroke-width="1.4"/></svg>
-              </div>
-            </div>
+        <div class="lk-row reveal">
+          <h3 class="build">Being built</h3>
+          <div class="lk-items">
+            <div><b>The one app</b><p>Your day, your agents and your phone in one launcher.</p></div>
+            <div><b>The Room</b><p>You and all your agents in one conversation.</p></div>
+            <div><b>The orb</b><p>Say it once. If it costs something, it shows you the card first.</p></div>
           </div>
-          <div class="scene" role="tabpanel">
-            <div class="win dark">
-              <div class="win-bar"><i></i><i></i><i></i><span class="url">headless · no window · 390 px phone view</span></div>
-              <div class="win-body log">
-                <div style="--d:0"><span class="dim">›</span> open each new signup's company site</div>
-                <div style="--d:1"><span class="ok">✓</span> page loads on a phone in 1.9 s</div>
-                <div style="--d:2"><span class="ok">✓</span> main button opens the signup form</div>
-                <div style="--d:3"><span class="ok">✓</span> nothing runs off the screen sideways</div>
-                <div style="--d:4"><span style="color:var(--color-accent)">!</span> 1 console error, flagged for the sales call</div>
-                <div style="--d:5"><span class="ok">✓</span> 3 screenshots saved to your drive</div>
-                <div class="thumbs"><span></span><span></span><span></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="scene" role="tabpanel">
-            <div class="win">
-              <div class="win-bar"><i></i><i></i><i></i><span class="url">supplier-portal / quotes / this week</span></div>
-              <div class="win-body">
-                <div class="shop-row"><i></i><span>Supplier A · 500 units</span><b>$468</b></div>
-                <div class="shop-row hl"><i></i><span>Supplier B · 500 units</span><b>$412</b></div>
-                <div class="shop-row"><i></i><span>Supplier C · 500 units</span><b>$455</b></div>
-              </div>
-            </div>
-            <div class="proposal">
-              <div class="who">WAITING FOR YOUR CLICK</div>
-              <p>Add the cheapest quote (Supplier B, $412) to this week's order?</p>
-              <div class="btns2"><span>Approve</span><span>Not now</span></div>
-            </div>
+        </div>
+        <div class="lk-row reveal">
+          <h3 class="next">Next</h3>
+          <div class="lk-items">
+            <div><b>Design Space</b><p>Build on your own machine, with the lock already underneath. <a href="/design-space/">Try an early piece &rarr;</a></p></div>
           </div>
         </div>
       </div>
-      <p class="caption reveal">Illustrations of each way of working, with sample data.</p>
-    </div>
-  </section>
-
-  <!-- NO PORTAL: the boundary, drawn -->
-  <section class="section" id="data" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow reveal">Your data</div>
-        <h2 class="reveal">There is no Agent-Ohm portal. <em>Your data stays inside the line.</em></h2>
-        <p class="lead reveal">Jobs run on your own machines by default, and a cloud AI is used only when you choose it, for that job. Nothing crosses to us.</p>
-      </div>
-      <div class="boundary reveal">
-        <div class="yours">
-          <span class="tagline">YOUR MACHINES</span>
-          <div class="nodes">
-            <div class="packets" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="node"><b>Laptop</b><span>the screen work</span></div>
-            <div class="node"><b>Server or mini PC</b><span>the heavy jobs</span></div>
-            <div class="node"><b>Phone</b><span>the key: approvals</span></div>
-            <div class="node data"><b>Your files, accounts and records</b><span>stay here</span></div>
-          </div>
-        </div>
-        <div class="cut" aria-hidden="true"></div>
-        <div class="outside"><span class="eyebrow faint">Outside</span><b>Agent-Ohm</b><span>No portal. No copy of your data.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RECEIPTS: actual slips -->
-  <section class="section" id="receipts" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow reveal">Receipts, not testimonials</div>
-        <h2 class="reveal">Every number here has <em>a source you can check.</em></h2>
-      </div>
-      <div class="slips" data-stagger>
-        <div class="slip reveal"><div class="hd"><b>BILLING AUDIT</b><span>sample order form</span></div><div class="ln"><span>Signed on the form</span><span>$24,500.00</span></div><div class="ln"><span>Scheduled to bill</span><span>$16,800.00</span></div><div class="ln"><span>Flags raised</span><span>4</span></div><div class="tot"><span>CAUGHT</span><span>$7,700</span></div><div class="ft">source: reproducible demo, every flag pinned to its PDF line</div></div>
-        <div class="slip reveal"><span class="stamp">VERIFIED</span><div class="hd"><b>FLIGHT RESEARCH</b><span>real Chrome, 1× speed</span></div><div class="ln"><span>Answer</span><span>C$167 nonstop</span></div><div class="ln"><span>Steps the model chose</span><span>4</span></div><div class="ln"><span>Tokens</span><span>9,006</span></div><div class="tot"><span>COMPUTE</span><span>$0.0039</span></div><div class="ft">source: the run's own log ($0.003854)</div></div>
-        <div class="slip reveal"><div class="hd"><b>CLEAN-ROOM BUILD</b><span>Awwwards site as the reference</span></div><div class="ln"><span>Instructions</span><span>1 line</span></div><div class="ln"><span>Corrections</span><span>1</span></div><div class="ln"><span>Cuts in the video</span><span>0</span></div><div class="tot"><span>TIME</span><span>19:47</span></div><div class="ft">source: full session time-lapse</div></div>
-        <div class="slip reveal"><div class="hd"><b>"RUN IT"</b><span>four machines, one phone</span></div><div class="ln"><span>Freed on the mini PC</span><span>22 GB</span></div><div class="ln"><span>Drawing</span><span>7.7 s</span></div><div class="ln"><span>Model put back</span><span>42.6 s</span></div><div class="tot"><span>FINGERPRINT → LIVE</span><span>39 s</span></div><div class="ft">source: unedited take on YouTube</div></div>
-        <div class="slip reveal"><span class="stamp">GREEN</span><div class="hd"><b>OPEN-SOURCE CI</b><span>our approval layer, public</span></div><div class="ln"><span>Platforms</span><span>Linux + Windows</span></div><div class="ln"><span>Proven able to fail</span><span>yes</span></div><div class="ln"><span>Jobs per push</span><span>5</span></div><div class="tot"><span>TESTS</span><span>446</span></div><div class="ft">source: github.com/popimpin/ohm1 Actions</div></div>
-        <div class="slip reveal"><div class="hd"><b>THIS SITE</b><span>redesign for a new direction</span></div><div class="ln"><span>Pages rewritten</span><span>9</span></div><div class="ln"><span>Measured from</span><span>request</span></div><div class="ln"><span>Measured to</span><span>last commit</span></div><div class="tot"><span>TIME</span><span>27 min</span></div><div class="ft">source: session log + git history</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- THIS SITE IS THE PROOF -->
-  <section class="section" id="built" style="padding-top:0">
-    <div class="wrap proof-grid">
-      <div class="stick-col">
-        <div class="section-head" style="margin-bottom:28px">
-          <div class="eyebrow reveal">This site is the proof</div>
-          <h2 class="reveal">One person. Five short prompts. <em>This whole site.</em></h2>
-          <p class="lead reveal">Read the prompts. Then look at the site. 246 words, five short messages, zero prompt engineering. The pages, the contrast checks and the live review room didn't come from clever phrasing. They came from the system behind them: <strong>one agent built, a second agent checked, and hard gates, plus one sharp-eyed person, caught what broke before it shipped.</strong></p>
-          <p class="lead reveal" style="margin-top:12px;font-size:17px">Ohm's velocity will change your idea of how much one person can ship, and how fast.</p>
-        </div>
-        <div class="velocity" data-stagger>
-          <div class="card reveal"><span class="num">TIME</span><span class="big">1h 49m</span><p>from the go to the last commit</p></div>
-          <div class="card reveal"><span class="num">PROMPTS</span><span class="big">5</span><p>246 words in total, plus one design choice</p></div>
-          <div class="card reveal"><span class="num">BUILT</span><span class="big">10</span><p>pages, a live review room and the server changes behind it</p></div>
-          <div class="card reveal"><span class="num">PEOPLE</span><span class="big">1</span><p>directing. Two agents building and checking each other.</p></div>
-        </div>
-        <p class="caption" style="text-align:left">Measured from the session log and the git history. Times are EST, 3 Dec 2026.</p>
-      </div>
-      <ol class="prompt-log" data-stagger>
-        <li class="reveal"><div class="said"><div class="ts"><b>16:09</b><span>THE GO</span></div><p>"keep our green and the darker feel use colour theory or a design skill we have a ton of them … do it and yes, that in its self can be a potent demo"</p></div>
-          <div class="made"><b>WHAT CAME BACK</b>Four colour-checked directions to pick from, then a shared design kit and the new home page.</div></li>
-        <li class="reveal"><div class="said"><div class="ts"><b>16:37</b><span>A SCREENSHOT AND ONE LINE</span></div><p>"some text closely matches the pill bkg and cant be read"</p></div>
-          <div class="made"><b>WHAT CAME BACK</b>The contact form re-coloured for both themes, every control measured at 4.8:1 or better.</div></li>
-        <li class="reveal"><div class="said"><div class="ts"><b>16:58</b><span>A REVIEW</span></div><p>"from the it moves into your stack and below looks generic and very much like ai built it"</p></div>
-          <div class="made"><b>WHAT CAME BACK</b>The lower half redrawn: three live method scenes, a drawn data boundary, real receipt slips.</div></li>
-        <li class="reveal"><div class="said"><div class="ts"><b>17:23</b><span>A DIRECTION</span></div><p>"posts and for your engineers should be one page for the devs, and focus on things weve shipped, and pipelines that we can build, ml insights we can offer"</p></div>
-          <div class="made"><b>WHAT CAME BACK</b>The For engineers page: shipped work, five pipelines with their gates, findings quoted from our published methods.</div></li>
-        <li class="reveal"><div class="said"><div class="ts"><b>17:31</b><span>AN IDEA</span></div><p>"the try it section is another oppotunity to showoff by using engines in a live manner"</p></div>
-          <div class="made"><b>WHAT CAME BACK</b>A live client review room, tested with two devices and hostile input, ready for your client to try.</div></li>
-        <li class="reveal"><div class="made" style="justify-self:start;border-radius:16px 16px 16px 4px"><b>CLAUDE, BEFORE PUBLISHING</b>These prompts are quoted word for word, typos included. Keep them verbatim, or tidy them?</div>
-          <div class="said" style="justify-self:end;border-radius:16px 16px 4px 16px;border-color:rgba(111,207,151,.45)"><div class="ts"><b>18:20</b><span>THE REPLY</span></div><p>"who cares it shows thats how confident in my system i am, im dyslexic, and have a d d, the fact it didnt phase the build lol its a badge ill happily ware"</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- THE SAME WORDS, NO SYSTEM: the control test -->
-  <section class="section" id="control-test" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow reveal">The same words, no system</div>
-        <h2 class="reveal">We pasted the five prompts into three top chat models. <em>Here's what came back.</em></h2>
-        <p class="lead reveal">Word for word, in order, as a plain conversation: no instructions, no tools, no files, no Agent-Ohm. We capped the test at $5. Most people would call that absurd for a website request. All three models together came in under $0.90, even priced pessimistically.</p>
-      </div>
-      <div class="grid g3" data-stagger>
-        <div class="card reveal receipt"><span class="k">Kimi K3.1 Pro</span><span class="v">0 pages</span>Five complete replies of plans and agreement: "Understood—I’ll proceed on that basis." No code to open, nothing to check.<span class="src">5 turns, every reply finished normally</span></div>
-        <div class="card reveal receipt"><span class="k">DeepSeek V4 Pro</span><span class="v">0 pages</span>Five complete replies describing the changes it would make: "Love this idea…" Nothing built.<span class="src">5 turns, every reply finished normally</span></div>
-        <div class="card reveal receipt"><span class="k">GLM 5.4</span><span class="v">1 section</span>Two empty replies first, then one single-file demo section. Its live demo swaps in pre-written changes, and its numbers are invented ("~3 emails · 1 day").<span class="src">5 turns, the first two hit the length limit with no visible output</span></div>
-      </div>
-      <div class="split" style="margin-top:40px;align-items:center">
-        <div class="frame reveal"><div class="frame-bar"><i></i><i></i><i></i><span>GLM 5.4's only page, rendered as it came back</span></div>
-          <img style="object-position:top" src="/media/site/plainchat_glm.jpg" alt="The single demo section GLM 5.4 produced from the same five prompts: a coffee brand mock with a list of client requests and counters." loading="lazy"></div>
-        <div>
-          <ul class="promises" data-stagger>
-            <li class="reveal"><span class="mark">1</span><div><b>One file, not a site.</b><span>No other pages, no navigation to fix, nothing merged. Ours: 10 pages from the same words.</span></div></li>
-            <li class="reveal"><span class="mark">2</span><div><b>Simulated, not live.</b><span>Its "live" demo replays canned edits on one screen. Ours syncs two real devices, tested with hostile input.</span></div></li>
-            <li class="reveal"><span class="mark">3</span><div><b>Numbers with no source.</b><span>Email counts and days saved, made up. Every number on this site points to where it came from.</span></div></li>
-          </ul>
-          <p class="caption" style="text-align:left;margin-top:18px">The two screenshots in the original prompts couldn't be attached; their tags were sent as text. <a href="/receipts/plain-chat-2026-12-03.json">Read all three conversations, word for word &rarr;</a></p>
-        </div>
-      </div>
+      <p class="caption lk-try reveal">Ohm does more than this. When you're ready: <a href="/value/">jobs it has done</a>, <a href="/receipts/">every receipt</a>, <a href="/built/">how this site was built</a>.</p>
     </div>
   </section>
 
@@ -328,12 +218,12 @@
   <section class="closing" id="start">
     <div class="hero-glow"></div>
     <div class="wrap" style="display:grid;justify-items:center;gap:22px">
-      <div class="eyebrow reveal">Tell us the job</div>
-      <h2 class="reveal">What should your team <em>stop doing by hand?</em></h2>
-      <p class="lead reveal" style="text-align:center">We build the agent into your stack, you watch it run on your own data, and your people approve what matters.</p>
-      <form class="prompt reveal" onsubmit="return false" data-examples="Our contracts and our billing never quite match|We copy numbers between three dashboards every Friday|Every new lead needs their company site checked before a call">
-        <label for="closeJob">Describe the job your team keeps putting off</label>
-        <textarea id="closeJob" rows="2" aria-label="Describe the job your team keeps putting off"></textarea>
+      <div class="eyebrow reveal">Talk to us</div>
+      <h2 class="reveal">Which agent do you want <em>behind the lock?</em></h2>
+      <p class="lead reveal" style="text-align:center">Tell us what it does and where it runs. We put the lock around it, on your machine.</p>
+      <form class="prompt reveal" onsubmit="return false" data-examples="Claude Code on our build server|An agent that reads our invoices|A new agent app we want to try safely">
+        <label for="closeJob">Which agent, and what does it do?</label>
+        <textarea id="closeJob" rows="2" aria-label="Which agent, and what does it do?"></textarea>
         <div class="row"><div class="chips"><span class="hero-note">Goes straight to a person. Nothing is stored on this site.</span></div><button class="go" type="button" aria-label="Send this job to Agent-Ohm">&rarr;</button></div>
       </form>
     </div>
@@ -342,11 +232,11 @@
 
 <footer class="fn-footer big">
   <div class="wrap">
-    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">AI agents in your stack, signed off by your people.</p></div>
+    <div><div class="mark">Agent-Ohm<i>.</i></div><p style="margin-top:14px;max-width:34ch">Lock down the hardware, you lock down the agent. Any agent.</p></div>
     <div><h5>What you get</h5><ul><li><a href="/value/">The four values</a></li><li><a href="/receipts/">Receipts</a></li><li><a href="/agents/">How we check</a></li><li><a href="/app/">Phone app</a></li><li><a href="/design-space/">Try it</a></li></ul></div>
     <div><h5>Proof</h5><ul><li><a href="/orchestration/">When it breaks</a></li><li><a href="/engineers/">For engineers</a></li><li><a href="/engineers/#deep-dives">Posts and deep dives</a></li><li><a href="https://github.com/popimpin/ohm1">Open-source approval layer</a></li></ul></div>
     <div><h5>Talk to us</h5><ul><li><a href="mailto:info@agent-ohm.com">info@agent-ohm.com</a></li><li><a href="/personal/">For yourself</a></li><li><a href="/llms.txt">For AI agents: /llms.txt</a></li></ul></div>
-    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced. <a href="/#built">This site was built by agents from five prompts.</a></span></div>
+    <div class="legal"><span>© 2026 Agent-Ohm</span><span>No portal. Every number sourced. <a href="/built/">This site was built by agents from five prompts.</a></span></div>
   </div>
 </footer>
 

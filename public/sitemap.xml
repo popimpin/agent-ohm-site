@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://agent-ohm.com/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://agent-ohm.com/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://agent-ohm.com/built/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://agent-ohm.com/value/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://agent-ohm.com/receipts/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://agent-ohm.com/receipts/agent-trace/</loc><lastmod>2026-12-14</lastmod></url>
@@ -14,5 +15,5 @@
   <url><loc>https://agent-ohm.com/orchestration/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://agent-ohm.com/methods/amd-igpu/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://agent-ohm.com/methods/post03/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://agent-ohm.com/llms.txt</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://agent-ohm.com/llms.txt</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

@@ -3,14 +3,14 @@
   "status": "reviewed",
   "origin": "https://agent-ohm.com",
   "sourceUrl": "https://agent-ohm.com/",
-  "pageTitle": "Agent-Ohm — AI agents that take a job off your team",
+  "pageTitle": "Agent-Ohm: lock down the hardware, you lock down the agent",
   "generator": "dom-drafter/deterministic-v1 + human-review",
   "llmsTxt": "/llms.txt",
   "actions": [
     {
       "name": "read_home",
       "status": "reviewed",
-      "purpose": "Read the Agent-Ohm home page: overview, data boundary, receipts, site build log, and plain-chat control test.",
+      "purpose": "Read the Agent-Ohm home page: the security layer (thumb, vault, redaction, hardware lock, key), film, counted results, limits and build status.",
       "effect": "read",
       "endpoint": {
         "method": "GET",
