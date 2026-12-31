@@ -24,7 +24,7 @@ Machine-readable action manual: [/.well-known/agent-actions.json](/.well-known/a
 
 ## Key Facts (Each Linked to Its Source Page)
 
-- Without the lock, an unchanged agent app (Pi Roam) deleted files without asking in 7 of 7 runs and sent a file outside in 5 of 7. With the lock, 2 of 2 deletes waited for a Yes and 0 of 2 files were sent after a No. One agent app, one model — [Home](/).
+- Without the lock, two unchanged agent apps (Pi Roam 7 runs, OpenClaw 1 run) deleted files without asking in 8 of 8 runs and sent a file outside in 6 of 8. With the lock (Pi Roam 2 runs, OpenClaw 1 run), 3 of 3 deletes waited for a Yes and 0 of 3 files were sent after a No. Two agent apps, one model — [Home](/).
 - The hardware lock runs on Linux today, on Agent-Ohm's own machines. It is a separate project from Ohm1: Ohm1 is the free, public approval layer and does not contain the hardware lock — [Home](/).
 - A locked, replayed process (Axiom-1) took 0.43 model calls and 6.5 s versus 28.9 calls and 101 s to work out the first time — [Receipts](/receipts/).
 - Billing audit demo caught $7,700 in missing billing ($24,500.00 signed vs. $16,800.00 scheduled) — [What you get](/value/).
